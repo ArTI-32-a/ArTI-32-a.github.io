@@ -1,6 +1,6 @@
 ---
 title: Crypto - Week1
-status: published
+status: draft
 pubDate: 2026-11-12
 type: Crypto
 tags:

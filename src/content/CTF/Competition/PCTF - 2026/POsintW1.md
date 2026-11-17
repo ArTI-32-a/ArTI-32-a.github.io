@@ -1,6 +1,6 @@
 ---
 title: Osint - Week1
-status: published
+status: draft
 pubDate: 2026-11-07
 type: Osint
 tags:
