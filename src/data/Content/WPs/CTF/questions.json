@@ -26,6 +26,19 @@
         "08 狐狸留下的痕迹-2",
         "09 草神喜欢拼图喵"
     ],
+    "competition/pctf---2026/pmiscw2": [
+        "01 lnnn的110层套路",
+        "02 zzy2357的麦块大冒险（3）",
+        "03 zzy2357的麦块大冒险（4）",
+        "04 小灰灰的情感故事（2）-小灰灰的合约",
+        "05 狐狸留下的痕迹3",
+        "06 狐狸留下的痕迹4",
+        "07× 猜flag"
+    ],
+    "competition/pctf---2026/pmiscw4": [
+        "02 zzy2357的麦块大冒险（7）",
+        "03 zzy2357的麦块大冒险（8）"
+    ],
     "competition/pctf---2026/posintw1": [
         "01",
         "02"
@@ -34,6 +47,13 @@
         "01 ljnljn的日常生活（3）",
         "02"
     ],
+    "competition/pctf---2026/posintw3": [
+        "01 ljnljn的日常生活（5）",
+        "02 ljnljn的日常生活（6）"
+    ],
+    "competition/pctf---2026/posintw4": [
+        "01 ljnljn的日常生活（7）"
+    ],
     "competition/pctf---2026/preversew1": [
         "01 Base64 is Re's base",
         "02 EZWin32",
@@ -41,6 +61,14 @@
         "04 TAIKO SAY YA!!!",
         "05 Upxxor",
         "06 testre1"
+    ],
+    "competition/pctf---2026/preversew3": [
+        "01 BlackCat",
+        "02 OO音乐",
+        "03 ezllvm",
+        "04 testre3",
+        "05 叠钥秘椟",
+        "06 失控的信任"
     ],
     "competition/quectf---2026/qreversew1": [
         "01 intro",

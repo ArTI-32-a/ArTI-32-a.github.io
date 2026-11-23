@@ -33,6 +33,50 @@
                 ]
             },
             {
+                "key": "PCTF - 2026",
+                "href": null,
+                "data": null,
+                "children": [
+                    {
+                        "key": "PMiscW4",
+                        "href": "/wps/CTF/competition/pctf---2026/pmiscw4",
+                        "data": {
+                            "title": "Misc - Week4",
+                            "pubDate": "2026-11-23T00:00:00.000Z",
+                            "tags": [
+                                "text-steganography",
+                                "unicode",
+                                "homoglyphs",
+                                "xor",
+                                "minecraft",
+                                "log-analysis",
+                                "fabric",
+                                "gcm",
+                                "sha256"
+                            ],
+                            "type": "Misc",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "POsintW4",
+                        "href": "/wps/CTF/competition/pctf---2026/posintw4",
+                        "data": {
+                            "title": "Osint - Week4",
+                            "pubDate": "2026-11-23T00:00:00.000Z",
+                            "tags": [
+                                "minecraft",
+                                "in-game-coordinates"
+                            ],
+                            "type": "Osint",
+                            "status": "published"
+                        },
+                        "children": null
+                    }
+                ]
+            },
+            {
                 "key": "QueCTF - 2026",
                 "href": null,
                 "data": null,
