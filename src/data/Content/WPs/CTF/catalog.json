@@ -38,23 +38,261 @@
                 "data": null,
                 "children": [
                     {
+                        "key": "PCryptoW1",
+                        "href": "/wps/CTF/competition/pctf---2026/pcryptow1",
+                        "data": {
+                            "title": "Crypto - Week1",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "rsa",
+                                "fermat-factorization",
+                                "elliptic-curve",
+                                "complex-multiplication",
+                                "common-modulus-attack",
+                                "modular-inverse",
+                                "crt",
+                                "discrete-log",
+                                "lcg",
+                                "caesar",
+                                "vigenere",
+                                "base64",
+                                "hex-encoding",
+                                "repeating-key-xor",
+                                "socket",
+                                "automation",
+                                "aes",
+                                "gcm",
+                                "sha256",
+                                "key-derivation",
+                                "boolean-function",
+                                "algebraic-normal-form",
+                                "walsh-hadamard-transform",
+                                "gaussian-elimination",
+                                "finite-field",
+                                "polynomial-recovery",
+                                "error-correction",
+                                "brute-force",
+                                "image-steganography",
+                                "lsb",
+                                "image-matching",
+                                "cifar-100"
+                            ],
+                            "type": "Crypto",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PMiscW1",
+                        "href": "/wps/CTF/competition/pctf---2026/pmiscw1",
+                        "data": {
+                            "title": "Misc - Week1",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "traffic-analysis",
+                                "dns",
+                                "icmp",
+                                "base64",
+                                "base65536",
+                                "base-conversion",
+                                "core-values-encoding",
+                                "minecraft",
+                                "nbt",
+                                "zip",
+                                "password-cracking",
+                                "steghide",
+                                "unicode",
+                                "windows-forensics",
+                                "registry",
+                                "powershell",
+                                "event-log",
+                                "ransomware",
+                                "image-steganography",
+                                "lsb",
+                                "qrcode-repair"
+                            ],
+                            "type": "Misc",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PMiscW2",
+                        "href": "/wps/CTF/competition/pctf---2026/pmiscw2",
+                        "data": {
+                            "title": "Misc - Week2",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "zip",
+                                "zipcrypto",
+                                "known-plaintext-attack",
+                                "bkcrack",
+                                "base64",
+                                "minecraft",
+                                "resource-pack",
+                                "morse-code",
+                                "makabaka",
+                                "image-processing",
+                                "blockchain",
+                                "ethereum",
+                                "smart-contract",
+                                "xor",
+                                "windows-forensics",
+                                "browser-forensics",
+                                "sqlite",
+                                "traffic-analysis",
+                                "registry",
+                                "powershell",
+                                "uac-bypass",
+                                "prefetch"
+                            ],
+                            "type": "Misc",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PMiscW3",
+                        "href": "/wps/CTF/competition/pctf---2026/pmiscw3",
+                        "data": {
+                            "title": "Misc - Week3",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "png-repair",
+                                "text-steganography",
+                                "zero-width-characters",
+                                "stegcloak",
+                                "lz77",
+                                "audio-steganography",
+                                "image-steganography",
+                                "silenteye",
+                                "zipcrypto",
+                                "known-plaintext-attack",
+                                "minecraft",
+                                "rcon",
+                                "traffic-analysis",
+                                "tcp-reassembly",
+                                "xor",
+                                "base64",
+                                "windows-forensics",
+                                "event-log",
+                                "powershell",
+                                "vshell",
+                                "aes-gcm",
+                                "aes-cbc",
+                                "ransomware-recovery"
+                            ],
+                            "type": "Misc",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
                         "key": "PMiscW4",
                         "href": "/wps/CTF/competition/pctf---2026/pmiscw4",
                         "data": {
                             "title": "Misc - Week4",
-                            "pubDate": "2026-11-23T00:00:00.000Z",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
                             "tags": [
-                                "text-steganography",
-                                "unicode",
-                                "homoglyphs",
-                                "xor",
-                                "minecraft",
-                                "log-analysis",
-                                "fabric",
-                                "gcm",
-                                "sha256"
+                                "Unicode steganography",
+                                "apostrophe variants",
+                                "bit encoding",
+                                "log parsing",
+                                "regex",
+                                "XOR cipher",
+                                "Base64",
+                                "USB HID",
+                                "endpoint filtering",
+                                "gamepad input",
+                                "keyboard HID",
+                                "long-press deduplication",
+                                "layout mapping",
+                                "archive password",
+                                "Minecraft server",
+                                "command history",
+                                "teleport coordinates",
+                                "block data query",
+                                "cross-challenge reference",
+                                "Fabric mod",
+                                "AES-GCM",
+                                "SHA-256 key derivation",
+                                "IV",
+                                "nonce",
+                                "localStorage",
+                                "browser console",
+                                "five-win streak",
+                                "Stronghold Protocol",
+                                "game state",
+                                "JavaScript"
                             ],
                             "type": "Misc",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "POsintW1",
+                        "href": "/wps/CTF/competition/pctf---2026/posintw1",
+                        "data": {
+                            "title": "Osint - Week1",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "osint",
+                                "geolocation",
+                                "image-analysis",
+                                "landmark-identification",
+                                "subway",
+                                "exif",
+                                "gps",
+                                "baidu-maps",
+                                "poi-search",
+                                "maimai"
+                            ],
+                            "type": "Osint",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "POsintW2",
+                        "href": "/wps/CTF/competition/pctf---2026/posintw2",
+                        "data": {
+                            "title": "Osint - Week2",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "osint",
+                                "geolocation",
+                                "image-analysis",
+                                "landmark-identification",
+                                "poi-search",
+                                "railway-bridge",
+                                "road-signs",
+                                "route-inference"
+                            ],
+                            "type": "Osint",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "POsintW3",
+                        "href": "/wps/CTF/competition/pctf---2026/posintw3",
+                        "data": {
+                            "title": "Osint - Week3",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "geolocation",
+                                "image-analysis",
+                                "landmark-identification",
+                                "poi-search",
+                                "brt",
+                                "route-inference",
+                                "aviation",
+                                "aircraft-registration",
+                                "flight-tracking",
+                                "sun-position"
+                            ],
+                            "type": "Osint",
                             "status": "published"
                         },
                         "children": null
@@ -64,12 +302,162 @@
                         "href": "/wps/CTF/competition/pctf---2026/posintw4",
                         "data": {
                             "title": "Osint - Week4",
-                            "pubDate": "2026-11-23T00:00:00.000Z",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
                             "tags": [
                                 "minecraft",
                                 "in-game-coordinates"
                             ],
                             "type": "Osint",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PPwnW1",
+                        "href": "/wps/CTF/competition/pctf---2026/ppwnw1",
+                        "data": {
+                            "title": "Pwn - Week1",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "Stack Overflow",
+                                "ROP",
+                                "ret2libc",
+                                "GOT Leak",
+                                "libc Leak",
+                                "PLT",
+                                "GOT",
+                                "Shellcode",
+                                "pwntools",
+                                "Stack Alignment",
+                                "Regex",
+                                "Base Conversion",
+                                "Remote Interaction",
+                                "Reverse Engineering",
+                                "Game Logic",
+                                "x86-64"
+                            ],
+                            "type": "PWN",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PPwnW2",
+                        "href": "/wps/CTF/competition/pctf---2026/ppwnw2",
+                        "data": {
+                            "title": "Pwn - Week2",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "buffer-overflow",
+                                "function-pointer-overwrite",
+                                "ret2win",
+                                "pie",
+                                "partial-overwrite",
+                                "format-string",
+                                "libc-leak",
+                                "one-gadget",
+                                "seccomp",
+                                "stack-pivot",
+                                "rop",
+                                "orw",
+                                "prng",
+                                "seed-recovery",
+                                "pwntools",
+                                "gdb"
+                            ],
+                            "type": "PWN",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PReverseW1",
+                        "href": "/wps/CTF/competition/pctf---2026/preversew1",
+                        "data": {
+                            "title": "Reverse - Week1",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "algorithm-reverse",
+                                "ida",
+                                "dynamic-analysis",
+                                "base64",
+                                "xor",
+                                "repeating-key-xor",
+                                "win32",
+                                "windows-message",
+                                "modular-inverse",
+                                "integer-wraparound",
+                                "javascript",
+                                "code-patching",
+                                "upx",
+                                "unpacking",
+                                "exception-handling",
+                                "little-endian"
+                            ],
+                            "type": "Reverse",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PReverseW3",
+                        "href": "/wps/CTF/competition/pctf---2026/preversew3",
+                        "data": {
+                            "title": "Reverse - Week3",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "malware-analysis",
+                                "dynamic-analysis",
+                                "ida",
+                                "winapi",
+                                "gui",
+                                "cef",
+                                "qt",
+                                "rc4",
+                                "xor",
+                                "prng",
+                                "lcg",
+                                "llvm",
+                                "llvm-ir",
+                                "traffic-analysis",
+                                "http",
+                                "base64",
+                                "c2",
+                                "access-control",
+                                "logic-vulnerability",
+                                "trust-cache",
+                                "ed25519",
+                                "digital-signature"
+                            ],
+                            "type": "Reverse",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
+                        "key": "PReverseW4",
+                        "href": "/wps/CTF/competition/pctf---2026/preversew4",
+                        "data": {
+                            "title": "Reverse - Week4",
+                            "pubDate": "2026-12-01T00:00:00.000Z",
+                            "tags": [
+                                "custom VM",
+                                "bytecode",
+                                "opcode dispatch",
+                                "instruction simulation",
+                                "32-bit integer",
+                                "little-endian",
+                                "circular shift",
+                                "ROL",
+                                "ROR",
+                                "XOR",
+                                "arithmetic obfuscation",
+                                "state machine",
+                                "reverse operations",
+                                "Python",
+                                "flag reconstruction"
+                            ],
+                            "type": "Reverse",
                             "status": "published"
                         },
                         "children": null

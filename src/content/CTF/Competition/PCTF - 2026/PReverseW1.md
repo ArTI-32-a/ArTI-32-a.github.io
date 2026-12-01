@@ -1,7 +1,7 @@
 ---
 title: Reverse - Week1
-status: draft
-pubDate: 2026-11-06
+status: published
+pubDate: 2026-12-01
 type: Reverse
 tags:
 - algorithm-reverse

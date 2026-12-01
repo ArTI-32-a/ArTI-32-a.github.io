@@ -1,7 +1,7 @@
 ---
 title: Osint - Week3
-status: draft
-pubDate: 2026-11-19
+status: published
+pubDate: 2026-12-01
 type: Osint
 tags:
 - geolocation

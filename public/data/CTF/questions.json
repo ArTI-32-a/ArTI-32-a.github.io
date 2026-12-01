@@ -35,9 +35,20 @@
         "06 狐狸留下的痕迹4",
         "07× 猜flag"
     ],
+    "competition/pctf---2026/pmiscw3": [
+        "01 ljn的命名牌",
+        "02 ljn的密信",
+        "03 lx的勇者历险记",
+        "04 zzy2357的麦块大冒险（5）",
+        "05 zzy2357的麦块大冒险（6）",
+        "06 狐狸留下的痕迹5",
+        "07 狐狸留下的痕迹6"
+    ],
     "competition/pctf---2026/pmiscw4": [
-        "02 zzy2357的麦块大冒险（7）",
-        "03 zzy2357的麦块大冒险（8）"
+        "02 gamepad",
+        "03 zzy2357的麦块大冒险（7）",
+        "04 zzy2357的麦块大冒险（8）",
+        "05 谁卫？？"
     ],
     "competition/pctf---2026/posintw1": [
         "01",
@@ -54,6 +65,20 @@
     "competition/pctf---2026/posintw4": [
         "01 ljnljn的日常生活（7）"
     ],
+    "competition/pctf---2026/ppwnw1": [
+        "01 Hello_Frieren",
+        "02 Know_Libc",
+        "03 Spell",
+        "04 test_your_nc",
+        "05 我也要成为旮旯给木糕手！"
+    ],
+    "competition/pctf---2026/ppwnw2": [
+        "01 Bird Post Office",
+        "02 Blind_Pie",
+        "03 Ret2xhh400",
+        "04 Sandbox",
+        "05 老实赚钱，很枯燥吧"
+    ],
     "competition/pctf---2026/preversew1": [
         "01 Base64 is Re's base",
         "02 EZWin32",
@@ -69,6 +94,9 @@
         "04 testre3",
         "05 叠钥秘椟",
         "06 失控的信任"
+    ],
+    "competition/pctf---2026/preversew4": [
+        "01 更适合中国宝宝的VM"
     ],
     "competition/quectf---2026/qreversew1": [
         "01 intro",

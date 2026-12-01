@@ -1,7 +1,7 @@
 ---
 title: Reverse - Week3
-status: draft
-pubDate: 2026-11-23
+status: published
+pubDate: 2026-12-01
 type: Reverse
 tags:
 - malware-analysis

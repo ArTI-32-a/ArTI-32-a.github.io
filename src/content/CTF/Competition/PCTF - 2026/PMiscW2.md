@@ -1,7 +1,7 @@
 ---
 title: Misc - Week2
-status: draft
-pubDate: 2026-11-22
+status: published
+pubDate: 2026-12-01
 type: Misc
 tags:
 - zip
