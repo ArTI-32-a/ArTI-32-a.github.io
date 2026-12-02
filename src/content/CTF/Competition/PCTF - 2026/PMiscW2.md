@@ -645,11 +645,13 @@ b62ef183a03a94050cb0be5e9cc42b2d1438a4db3ac9c9a4d51ed4f25bd6726e
 <!-- 这是一张图片，ocr 内容为： -->
 <img src="/Picture/WpCTF/Comp/P26W2/Mi/48.png" alt="" style="max-width: 80%; height: auto;">
 
-### 07× 猜flag
+### 07 猜flag
 #### 题目
 猜flag~
 
 #### 答案
+PCTF{114514}
+
 #### 过程
 我真的猜不出来（）
 
