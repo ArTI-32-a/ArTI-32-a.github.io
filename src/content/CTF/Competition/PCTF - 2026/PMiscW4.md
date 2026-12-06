@@ -34,6 +34,8 @@ tags:
 - Stronghold Protocol
 - game state
 - JavaScript
+imageDir: /Picture/WpCTF/Comp/P26W4/Mi
+downloadDir: /Download/WpCTF/Comp/P26/Mi
 ---
 ### 01 A\
 #### 题目
@@ -42,7 +44,7 @@ tags:
 参考文献： [https://mp.weixin.qq.com/s/VMpbAfijuW6qjVRrR23qlw?scene=1&click_id=110799555](https://mp.weixin.qq.com/s/VMpbAfijuW6qjVRrR23qlw?scene=1&click_id=110799555)
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/Anthropic-stego.zip" download>
+<a href="Anthropic-stego.zip" download>
     文件
 </a>
 
@@ -55,15 +57,15 @@ tags:
 结合文档就知道要干啥了（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里也有对应的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说
 
@@ -76,7 +78,7 @@ tags:
 \u02B9 - 11
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 vscode已经提示我了，英文撇号不对
 
@@ -112,12 +114,12 @@ print(bits)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 会得到一串乱码
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 随后跟暗广（bushi）91异或
 
@@ -129,17 +131,17 @@ print(result)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 gamepad
 #### 题目
 手中的手柄突然开始乱动
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/Gamepad_Service_v2.zip" download>
+<a href="Gamepad_Service_v2.zip" download>
     文件
 </a>
 
@@ -148,20 +150,20 @@ PCTF{g4m3p4d_h1d_pr0f1le_sw1tch}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 帧4说了，手柄的输入是0x81 endpoint，键盘是0x82
 
 那就筛usb.endpoint_address == 0x81，先看手柄的输入
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现这里只有这两处会变
 
@@ -174,7 +176,7 @@ PCTF{g4m3p4d_h1d_pr0f1le_sw1tch}
 左 下 A 右 右 右 右 上 A 左 下 下 A 左 下 A B 左 左 左 左 A 左 左 左 左 下 下 A 右 右 右 右 右 A 左 左 A 左 左 A 左 左 左 下 下 A B 右 下 下 A 右 右 右 右 右 下 下 A 左 下 A 左 左 左 左 A 
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 结合键盘，发现输入的是
 
@@ -183,19 +185,19 @@ p4d_route_73
 发现能解压了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 另一个文件layout就是个对照表
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 按一下只给一次输入，长按也视作一次
 
 现在查看键盘的输入
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 还是一样，在第二行第13、15分别对应shift跟输入的字符的映射，跟layout对照一下就行了
 
@@ -224,7 +226,7 @@ PCTF{2d28f559-71ba-4c06-a859-2d7fd62aa46a}
 大部分都是真正玩家的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 （比方说这就是我的）
 
@@ -233,12 +235,12 @@ PCTF{2d28f559-71ba-4c06-a859-2d7fd62aa46a}
 或者是有人-忘记打了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 （如图（））
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸此处看到了osint里面那位的名字
 
@@ -247,10 +249,10 @@ PCTF{2d28f559-71ba-4c06-a859-2d7fd62aa46a}
 最终还查询了一个方块的data，还是脚下的，也符合题目描述
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 04 zzy2357的麦块大冒险（8）
 #### 题目
@@ -275,40 +277,40 @@ PCTF{2d28f559-71ba-4c06-a859-2d7fd62aa46a}
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 首先这是个fabric模组
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 注册了个命令，/pctffinal <key>
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/24.png" alt="" style="max-width: 80%; height: auto;">  
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />  
 （要干嘛）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说直接tp ArTI_HMYL -940 88 -192即可
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 这个是Osint - Week4 #01的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到iv、data
 
@@ -322,7 +324,7 @@ iv 12位，鉴定为GCM
 那么还缺key
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from hashlib import sha256
@@ -331,10 +333,10 @@ print( (sha256(b"pctf-final-v1OLD_TOWER_KEEPS_THE_LAST_WORD:data")).hexdigest() 
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 05 谁卫？？
 #### 题目（动态）
@@ -351,7 +353,7 @@ flag{73b06a3b-c54e-4b80-ba4b-8ca724c9c69a}
 （我说能想到舟多半有arc的参团（bushi），此结论由最开始的舞萌题跟太鼓题推出（））
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 5连胜拿flag
 
@@ -366,20 +368,20 @@ JSON.parse(localStorage.getItem('sp.mod.five-streak'))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 如图就是累计了1
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 连胜会在上方显示出来的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Mi/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 
 

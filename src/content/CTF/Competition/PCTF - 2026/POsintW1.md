@@ -14,6 +14,8 @@ tags:
 - baidu-maps
 - poi-search
 - maimai
+imageDir: /Picture/WpCTF/Comp/P26W1/Os
+downloadDir: /Download/WpCTF/Comp/P26/Os
 ---
 ### 01
 #### 题目
@@ -40,7 +42,7 @@ ljnljn 攥着出门条踏出校门的时候，心里算得清清楚楚：九个�
 问：此时ljnljn在哪个地铁站的哪个出口？（flag格式为PCTF{地铁站名-出口号}，如PCTF{西单-D1}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t1.zip" download>
+<a href="t1.zip" download>
     文件
 </a>
 
@@ -51,12 +53,12 @@ PCTF{朝阳公园-D1}
 根据题目中泄露的信息，?公园站，3号线
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/1.jpg" alt="" style="max-width: 80%; height: auto;">
+<img src="1.jpg" alt="" style="max-width: 80%; height: auto;" />
 
 那就看是哪个口就行了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 D1口，非常吻合啊（）
 
@@ -73,7 +75,7 @@ ljnljn 又一次拿到了九个小时的短假。 没有再去往那边，他径
 问题：ljnljn在一个电玩城游玩，请问电玩城负责人的电话是多少（参考百度地图），flag格式：PCTF{电话号码}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t2.zip" download>
+<a href="t2.zip" download>
     文件
 </a>
 
@@ -88,25 +90,25 @@ PCTF{17732625011}
 直接看exif
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现这里的定位方式是基站定位，那么要先找到这个GPS地址，然后根据这个地址往外辐射找机厅
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后直接暴力搜索安次区舞萌DX
 
 [https://maimai-net.cn/find](https://maimai-net.cn/find)
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Os/7.jpg" alt="" style="max-width: 80%; height: auto;">
+<img src="7.jpg" alt="" style="max-width: 80%; height: auto;" />
 
 
 

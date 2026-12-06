@@ -25,6 +25,8 @@ tags:
 - image-steganography
 - lsb
 - qrcode-repair
+imageDir: /Picture/WpCTF/Comp/P26W1/Mi
+downloadDir: /Download/WpCTF/Comp/P26/Mi
 ---
 ### 01 Ez4N6(I)
 #### 题目
@@ -35,7 +37,7 @@ Fulusoul Studio 的一台财务跳板机在退役前被入侵。机器随后被�
 那入侵者到底从这台机器上带走了什么？
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/ez4n6-1.pcap" download>
+<a href="ez4n6-1.pcap" download>
     文件
 </a>
 
@@ -46,7 +48,7 @@ flag{xfil_9c31_4a7v_PC7F}
 先看有啥协议
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 统计 - 协议分级，会看到有三个：UDP下面的DNS（因为UDP这里只有一个）、TCP、ICMP
 
@@ -55,12 +57,12 @@ TCP那里稍微看了看啥也没有，只有显示发了啥的声明
 然后去查dns，看看是否会借着域名直接把数据发过去
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 于是注意到119跟121两条，后面跟了两串16进制
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 flag残片1份
 
@@ -69,23 +71,23 @@ flag{xfil_9c31
 然后去看icmp
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到有俩包不大一样
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 俩data尝试提取出来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到碎片3、4
 
@@ -102,7 +104,7 @@ PCTF{17_15_S03@5y}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 由题转化为
 
@@ -169,14 +171,14 @@ print("".join([chr(s) for s in senarys]))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 03 lnnn的公考学习
 #### 题目
 lnnn在学习公考的过程中看到了65536个字符的编码
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/lnnn.txt" download>
+<a href="lnnn.txt" download>
     文件
 </a>
 
@@ -201,7 +203,7 @@ print(decoded)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 平等富强自由和谐平等自由自由公正法治诚信民主公正友善公正公正友善爱国公正友善爱国公正友善爱国平等诚信平等和谐民主公正敬业公正友善平等和谐和谐平等诚信平等和谐平等法治自由法治平等公正自由法治敬业法治诚信和谐
 
@@ -235,7 +237,7 @@ print(bytes.fromhex(data))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 并不对，而且甚至还弹出一位才正常，证明肯定不是这么转化的，但是又把PCTF解出来了，证明方向没错
 
@@ -300,7 +302,7 @@ print(bytes.fromhex(data))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 试了友善 = 6对了
 
@@ -325,7 +327,7 @@ zzy2357曾经是迷你世界的玩家，在沙盒方块的纷争尘埃落定之�
 /flag 可查看已领取的 flag。
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/%E9%81%97%E5%BC%83%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AD%98%E6%A1%A3.zip" download>
+<a href="%E9%81%97%E5%BC%83%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AD%98%E6%A1%A3.zip" download>
     文件
 </a>
 
@@ -336,52 +338,52 @@ zzy2357曾经是迷你世界的玩家，在沙盒方块的纷争尘埃落定之�
 进去看书，说有个樵夫
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 那就去砍点橡木原木
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 书中说
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 那就去下载下来那个存档看看
 
 解压文件放在\.minecraft\versions\1.20.1\saves下面，然后就会发现加载不出来，仔细看看就会发现这个存档文件是有缺失的，缺少了region地形等等文件
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 （正常世界文件）
 
 既然说在末影箱里面，那就直接看玩家nbt就行了，里面有一份玩家nbt（我这里把玩家nbt复制出来放到别的世界里面去了）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 现在知道后半段是6F2A了
 
 前半段在物品栏
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以从\versions\fabric 1.20.1\logs\latest.log中找到字符串
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 05 zzy2357的麦块大冒险（2）
 #### 题目
@@ -410,12 +412,12 @@ PCTF{06a29cc4-d414-4bf2-b99e-2a8b2f135856}
 边上有个箱子能交互
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 
 但是会发现交互不了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 其实这里如果时间充裕的话可以尝试拿tnt爆破开来或者活塞推开，因为其禁止破坏禁止放置的方式不是基于方块位置而是玩家位置（限制不完全等于完全不限制）
 
@@ -424,30 +426,30 @@ PCTF{06a29cc4-d414-4bf2-b99e-2a8b2f135856}
 也可以用活塞强行破开
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里记得不要用红石块用侦测器，不然后面门打不开，或者把后面的垫材换成活版门等能通过的方块
 
 旁边地下就有一片岩浆池可以直接浇筑法进地狱
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 06 小灰灰的情感故事（1）-小灰灰的礼物
 #### 题目
 小灰灰送你的礼物，看看有什么秘密吧
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/%E5%B0%8F%E7%81%B0%E7%81%B0%E7%9A%84%E6%83%85%E6%84%9F%E6%95%85%E4%BA%8B%EF%BC%881%29.zip" download>
+<a href="%E5%B0%8F%E7%81%B0%E7%81%B0%E7%9A%84%E6%83%85%E6%84%9F%E6%95%85%E4%BA%8B%EF%BC%881%29.zip" download>
     文件
 </a>
 
@@ -456,24 +458,24 @@ PCTF{xhh_a11_f@mi1y_h@3_b33n_400+}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 依旧504B0304（zip头文件），misc不得不品的一环
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 发现需要密码，说是生日
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 passware kit神力
 
 得到密码1118
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 给照片设置了密码，似乎是图片隐写，尝试steghide
 
@@ -482,10 +484,10 @@ steghide extract -sf flag.jpg
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 要干嘛
 
@@ -505,7 +507,7 @@ print(result.decode("utf-8"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸值得注意的是，这里面的括号是中文字符，得改成英文字符（）
 
@@ -526,17 +528,17 @@ flag{160b8ea5-7a7f-4c46-a25e-7bcdefe8560c}
 
 ##### A01 先给这台工作站拍张"证件照"：它的完整计算机名是什么？（镜像里的 Windows 系统信息、注册表都能找到）
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 注册表位于\Windows\System32\config\SYSTEM
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 导出SYSTEM跟日志，用registry explorer打开
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到名称
 
@@ -546,7 +548,7 @@ DESKTOP-ILIH8HO
 那就看是哪个用户的桌面出问题了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 位于\Users\FOXDOG\Desktop
 
@@ -558,25 +560,25 @@ DESKTOP-ILIH8HO
 过滤http.request
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 都是192.168.133.129
 
 ##### A04 先看皮肤首页那次 HTTP 请求——把首页内容发回来的服务器，IP 和端口是多少？（IP:端口）
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 192.168.133.1:8765
 
 ##### A05 接着看后续 HTTP 下载：程序、DLL 和狐狸壁纸图像是从哪台服务器取得的？提交服务器 IP:端口。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/46.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" />
 
 192.168.133.1:9999
 
@@ -588,7 +590,7 @@ DESKTOP-ILIH8HO
 过滤ip.src == 192.168.133.129 && tcp.flags.syn == 1 && tcp.flags.ack == 0
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/47.png" alt="" style="max-width: 80%; height: auto;">
+<img src="47.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到，第一次非http是192.168.133.1:11456，因为端口8765就是上面连接https的
 
@@ -604,7 +606,7 @@ HOW_TO_BACK.txt
 
 ##### A09 打开那份说明，里面有一串受害者 ID。按小写十六进制提交。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/48.png" alt="" style="max-width: 80%; height: auto;">
+<img src="48.png" alt="" style="max-width: 80%; height: auto;" />
 
 D0392950BD8A1D50
 
@@ -622,7 +624,7 @@ print(times)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/49.png" alt="" style="max-width: 80%; height: auto;">
+<img src="49.png" alt="" style="max-width: 80%; height: auto;" />
 
 39
 
@@ -635,7 +637,7 @@ print(times)
 这里查看\Users\FOXDOG\NTUSER.DAT该注册表
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/50.png" alt="" style="max-width: 80%; height: auto;">
+<img src="50.png" alt="" style="max-width: 80%; height: auto;" />
 
 位于ROOT\Control Panel\Desktop
 
@@ -645,7 +647,7 @@ C:\Users\FOXDOG\AppData\Local\Temp\fox.bmp
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/51.png" alt="" style="max-width: 80%; height: auto;">
+<img src="51.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 08 狐狸留下的痕迹-2
 #### 题目（动态）
@@ -662,15 +664,15 @@ C:\Users\FOXDOG\AppData\Local\Temp\fox.bmp
 
 ##### B1 镜像记录了首次尝试执行 fox.ps1 时的策略拦截错误。到 PowerShell Operational 日志中定位这条 4100 事件，提交 EventRecordID（记录号，不是事件 ID）。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/52.png" alt="" style="max-width: 80%; height: auto;">
+<img src="52.png" alt="" style="max-width: 80%; height: auto;" />
 
 找这个文件，位于\Windows\System32\winevt\Logs
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/53.png" alt="" style="max-width: 80%; height: auto;">
+<img src="53.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/54.png" alt="" style="max-width: 80%; height: auto;">
+<img src="54.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到，eventrecordid是58
 
@@ -685,7 +687,7 @@ C:\ProgramData\SogouInput\cache\urlcache\fox.ps1
 \Users\FOXDOG\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/55.png" alt="" style="max-width: 80%; height: auto;">
+<img src="55.png" alt="" style="max-width: 80%; height: auto;" />
 
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
 
@@ -711,13 +713,13 @@ n是c4a7b19e2f0d4c36a8b57e1d9f620ac3
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/56.png" alt="" style="max-width: 80%; height: auto;">
+<img src="56.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 09 草神喜欢拼图喵
 #### 题目
 要是能找个人来玩玩看就好了
 
-<a href="/Download/WpCTF/Comp/P26/Mi/b@ima0yei.rar" download>
+<a href="b@ima0yei.rar" download>
     文件
 </a>
 
@@ -728,15 +730,15 @@ PCTF{QR_n0_no_m@ybe_1s_3@sy_mak@}
 神秘治愈女发力了（bushi）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/57.png" alt="" style="max-width: 80%; height: auto;">
+<img src="57.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/58.png" alt="" style="max-width: 80%; height: auto;">
+<img src="58.png" alt="" style="max-width: 80%; height: auto;" />
 
 随波逐流一把梭，整出来一个文件
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/59.png" alt="" style="max-width: 80%; height: auto;">
+<img src="59.png" alt="" style="max-width: 80%; height: auto;" />
 
 是一串base64
 
@@ -756,14 +758,14 @@ with open(path / "output.png", "wb") as f:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/60.png" alt="" style="max-width: 80%; height: auto;">
+<img src="60.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到一个二维码残片
 
 既然如此那就尝试去看看三个颜色的信道看看是不是会有什么东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/61.png" alt="" style="max-width: 80%; height: auto;">
+<img src="61.png" alt="" style="max-width: 80%; height: auto;" />
 
 结果发现只是小草（？）
 
@@ -781,12 +783,12 @@ for i, name in enumerate("RGB"):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/62.png" alt="" style="max-width: 80%; height: auto;">
+<img src="62.png" alt="" style="max-width: 80%; height: auto;" />
 
 好了剩下3片都出来了，记得给三张出来的图反个色
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/63.png" alt="" style="max-width: 80%; height: auto;">
+<img src="63.png" alt="" style="max-width: 80%; height: auto;" />
 
 但是现在扫会发现还是扫不出来
 
@@ -795,7 +797,7 @@ for i, name in enumerate("RGB"):
 这里引用一下[https://blog.csdn.net/qq_60429504/article/details/153047502](https://blog.csdn.net/qq_60429504/article/details/153047502)的内容
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/64.png" alt="" style="max-width: 80%; height: auto;">
+<img src="64.png" alt="" style="max-width: 80%; height: auto;" />
 
 对照我们这份二维码就能发现，版本信息跟格式信息都是缺的
 
@@ -963,17 +965,17 @@ for cand in range(len(format_table)):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/65.png" alt="" style="max-width: 80%; height: auto;">
+<img src="65.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸6扫出来了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/66.png" alt="" style="max-width: 80%; height: auto;">
+<img src="66.png" alt="" style="max-width: 80%; height: auto;" />
 
 base64解一下就行
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Mi/67.png" alt="" style="max-width: 80%; height: auto;">
+<img src="67.png" alt="" style="max-width: 80%; height: auto;" />
 
 #### 代码（并非一把梭，需要图片）
 ```python

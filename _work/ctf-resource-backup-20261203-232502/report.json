@@ -1,0 +1,194 @@
+[
+  {
+    "file": "src/content/CTF/Competition/LitCtf - 2026/LitReverse.md",
+    "imageDir": "/Picture/WpCTF/Comp/Lit26/Re",
+    "downloadDir": "/Download/WpCTF/Comp/Lit26/Re",
+    "images": 20,
+    "downloads": 0,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PCryptoW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W1/Cr",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Cr",
+    "images": 66,
+    "downloads": 6,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PCryptoW3.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W3/Cr",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Cr",
+    "images": 71,
+    "downloads": 10,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PMiscW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W1/Mi",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Mi",
+    "images": 67,
+    "downloads": 5,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PMiscW2.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W2/Mi",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Mi",
+    "images": 48,
+    "downloads": 2,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PMiscW3.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W3/Mi",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Mi",
+    "images": 83,
+    "downloads": 3,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PMiscW4.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W4/Mi",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Mi",
+    "images": 38,
+    "downloads": 2,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/POsintW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W1/Os",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Os",
+    "images": 7,
+    "downloads": 2,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/POsintW2.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W2/Os",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Os",
+    "images": 3,
+    "downloads": 2,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/POsintW3.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W3/Os",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Os",
+    "images": 9,
+    "downloads": 2,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/POsintW4.md",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Os",
+    "imageDir": "/Picture/WpCTF/Comp/P26W4/Os",
+    "images": 0,
+    "downloads": 1,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PPwnW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W1/Pwn",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Pwn",
+    "images": 24,
+    "downloads": 5,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PPwnW2.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W2/Pwn",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Pwn",
+    "images": 46,
+    "downloads": 5,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PReverseW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W1/Re",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Re",
+    "images": 46,
+    "downloads": 6,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PReverseW3.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W3/Re",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Re",
+    "images": 164,
+    "downloads": 5,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/PCTF - 2026/PReverseW4.md",
+    "imageDir": "/Picture/WpCTF/Comp/P26W4/Re",
+    "downloadDir": "/Download/WpCTF/Comp/P26/Re",
+    "images": 10,
+    "downloads": 1,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/QueCTF - 2026/QReverseW1.md",
+    "imageDir": "/Picture/WpCTF/Comp/Que26W1/Re",
+    "downloadDir": "/Download/WpCTF/Comp/Que26/Re",
+    "images": 36,
+    "downloads": 6,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/QueCTF - 2026/QReverseW2.md",
+    "imageDir": "/Picture/WpCTF/Comp/Que26W2/Re",
+    "downloadDir": "/Download/WpCTF/Comp/Que26/Re",
+    "images": 74,
+    "downloads": 6,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/QueCTF - 2026/QReverseW3.md",
+    "imageDir": "/Picture/WpCTF/Comp/Que26W3/Re",
+    "downloadDir": "/Download/WpCTF/Comp/Que26/Re",
+    "images": 56,
+    "downloads": 5,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/QueCTF - 2026/QReverseW4.md",
+    "imageDir": "/Picture/WpCTF/Comp/Que26W4/Re",
+    "downloadDir": "/Download/WpCTF/Comp/Que26/Re",
+    "images": 99,
+    "downloads": 4,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Competition/ZeroG - 2026/ZGReverseSpr.md",
+    "imageDir": "/Picture/WpCTF/Comp/ZeroG26Spr/Re",
+    "downloadDir": "/Download/WpCTF/Comp/ZeroG26Spr/Re",
+    "images": 55,
+    "downloads": 0,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Practice/CTF Plus/Crypto/2640Crypto.md",
+    "imageDir": "/Picture/WpCTF/Practice/Plus/2640/Cr",
+    "downloadDir": "/Download/WpCTF/Practice/Plus/2640/Cr",
+    "images": 16,
+    "downloads": 0,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Practice/CTF Plus/Reverse/2624Reverse.md",
+    "imageDir": "/Picture/WpCTF/Practice/Plus/2624/Re",
+    "downloadDir": "/Download/WpCTF/Practice/Plus/2624/Re",
+    "images": 54,
+    "downloads": 0,
+    "missing": []
+  },
+  {
+    "file": "src/content/CTF/Practice/CTF Plus/Reverse/2641Reverse.md",
+    "imageDir": "/Picture/WpCTF/Practice/Plus/2641/Re",
+    "downloadDir": "/Download/WpCTF/Practice/Plus/2641/Re",
+    "images": 159,
+    "downloads": 4,
+    "missing": []
+  }
+]

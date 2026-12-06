@@ -1,69 +1,72 @@
 ---
 import G from "@/components/Index/Geometry.astro";
+
+import Card from "@/components/Index/Card.astro"
 ---
 
 
 
 <div class="main-grid">
+    <h1 class="site-name">ArTI_</h1>
     <G />
 
-    <!-- <div class="grid-item item-tl" href="/notes/acat"> -->
-    <div class="grid-item item-tl">
-        <span class="item-title">
-            Notes
-        </span>
-        <span class="item-sub">
-            这里空空如也喵~
-        </span>
-        <span class="item-status">
-            施工中...
-        </span>
-    </div>
+    <Card id="card-notes" position="tl" title="Notes">
+        这里空空如也喵~
+    </Card>
 
-    <a class="grid-item item-tr" href="/wps/acat">
-        <span class="item-title">
-            Write Up
-        </span>
-        <span class="item-sub">
-            目前存放了CTF && 电子取证的部分笔记喵~
-        </span>
-        <span class="item-action">
-            浏览文章 →
-        </span>
-    </a>
+    <Card id="card-wp" position="tr" title="Write Up" href="/wps/acat" action="浏览文章 →">
+        目前存放了CTF && 电子取证的部分笔记喵~
+    </Card>
 
-    <!-- <a class="grid-item item-bl" href="/games/acat"> -->
-    <div class="grid-item item-bl">
-        <span class="item-title">
-            Games(?)
-        </span>
-        <span class="item-sub">
-            本来是准备放游戏研究的说~
-        </span>
-        <span class="item-sub">
-            这里空空如也喵~
-        </span>
-        <span class="item-status">
-            施工中...
-        </span>
-    </div>
+    <Card id="card-games" position="bl" title="Games(?)">
+        本来是准备放游戏研究的说~<br />
+        这里空空如也喵~
+    </Card>
 
-    <!-- <a class="grid-item item-br" href="/worlds/acat"> -->
-    <div class="grid-item item-br">
-        <span class="item-title">
-            World
-        </span>
-        <span class="item-sub">
-            放世界观的()
-        </span>
-        <span class="item-sub">
-            这里空空如也喵~
-        </span>
-        <span class="item-status">
-            施工中...
-        </span>
-    </div>
+    <Card id="card-world" position="br" title="World">
+        放世界观的()<br />
+        这里空空如也喵~
+    </Card>
 </div>
+
+
+
+<script>
+    (() =>
+    {
+        const gridEl = document.querySelector(".main-grid");
+        if (!(gridEl instanceof HTMLElement))
+        {
+            return;
+        }
+        const grid = gridEl;
+
+        const buttons = grid.querySelectorAll<HTMLButtonElement>("button.card-toggle");
+
+        function setExpanded(button: HTMLButtonElement, expanded: boolean): void
+        {
+            const action = expanded ? "收起" : "打开";
+
+            button.setAttribute("aria-expanded", String(expanded));
+            button.setAttribute("aria-label", `${action} ${button.dataset.title}`);
+        }
+
+        for (const button of buttons)
+        {
+            button.addEventListener("click", () =>
+            {
+                // 先记下这次点击是要展开还是收起。
+                const shouldOpen = button.getAttribute("aria-expanded") !== "true";
+
+                // 只有被点击的这张可以展开，其余全部收起。
+                for (const current of buttons)
+                {
+                    setExpanded(current, current === button && shouldOpen);
+                }
+            });
+        }
+    })();
+</script>
 
 
 
@@ -90,120 +93,141 @@ import G from "@/components/Index/Geometry.astro";
         user-select: none;
     }
 
-    /* ---------- 2. 单个卡片区域 ---------- */
-
-    .grid-item
+    .site-name
     {
         /* 2. 盒模型 - 尺寸与排列 */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-
-        /* 3. 盒模型 - 间距 */
-        padding: 2rem;
-
-        /* 5. 背景与阴影 */
-        background: radial-gradient(circle at 50% 50%, #2a2744 0%, var(--site-bg) 100%);
-
-        /* 6. 文字 */
-        color: rgba(255, 255, 255, 0.85);
-        text-decoration: none;
-        text-align: center;
-
-        /* 10. 动画过渡 */
-        transition: background 0.4s ease, transform 0.3s ease;
+        display: none;
     }
 
-    a.grid-item
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
     {
-        /* 9. 交互 */
-        cursor: pointer;
-    }
+        .main-grid
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: none;
+            align-content: center;
+            gap: 0.75rem;
+            box-sizing: border-box;
+            max-width: 36rem;
+            height: auto;
+            min-height: 100svh;
 
-    /* ---------- 3. 卡片悬停效果 ---------- */
+            /* 3. 盒模型 - 间距 */
+            margin: 0 auto;
+            padding: 1.5rem 1rem 2rem;
+        }
 
-    a.grid-item:hover
-    {
-        /* 5. 背景与阴影 */
-        background: radial-gradient(circle at 50% 50%, #3b375a 0%, var(--site-bg) 100%);
+        .main-grid > :global(.card-wrap[data-position="tr"])
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            grid-row: 3;
+        }
 
-        /* 10. 动画过渡 */
-        transform: scale(1.02);
-    }
+        .site-name
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: block;
 
-    /* 左上角块：右下角变圆（让出中心） */
+            /* 3. 盒模型 - 间距 */
+            margin: 0;
 
-    .item-tl
-    {
-        /* 4. 边框圆角 */
-        border-radius: 0 0 20vmin 0;
-    }
+            /* 6. 文字 */
+            font: bold 1.5rem "Courier New", monospace;
+            text-align: center;
 
-    /* 右上角块：左下角变圆 */
+            /* 10. 动画过渡 */
+            transform: translateY(-2.5rem);
+        }
 
-    .item-tr
-    {
-        /* 4. 边框圆角 */
-        border-radius: 0 0 0 20vmin;
-    }
+        .grid-item
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
 
-    /* 左下角块：右上角变圆 */
+            /* 3. 盒模型 - 间距 */
+            padding: 1.125rem 1.25rem;
 
-    .item-bl
-    {
-        /* 4. 边框圆角 */
-        border-radius: 0 20vmin 0 0;
-    }
+            /* 4. 边框圆角 */
+            border: 1px solid #393653;
+            border-radius: 1rem;
 
-    /* 右下角块：左上角变圆 */
+            /* 6. 文字 */
+            text-align: left;
+            overflow-wrap: anywhere;
+        }
 
-    .item-br
-    {
-        /* 4. 边框圆角 */
-        border-radius: 20vmin 0 0 0;
-    }
+        a.grid-item
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            grid-row: 3;
+            flex-direction: column;
+            align-items: stretch;
 
-    /* ---------- 4. 卡片标题（主文字） ---------- */
+            /* 3. 盒模型 - 间距 */
+            padding: 1.5rem;
 
-    .item-title
-    {
-        /* 6. 文字 */
-        font-size: 2rem;
-        font-weight: 300;
-        letter-spacing: 0.15em;
-        font-family: "Courier New", "Fira Code", monospace;
-    }
+            /* 4. 边框圆角 */
+            border-color: #796bb6;
 
-    /* ---------- 5. 卡片副标题（诠释文字） ---------- */
+            /* 5. 背景与阴影 */
+            background: linear-gradient(135deg, #433c72, #28253f);
+        }
 
-    .item-sub
-    {
-        /* 3. 盒模型 - 间距 */
-        margin-top: 0.5rem;
+        a.grid-item:active
+        {
+            /* 10. 动画过渡 */
+            transform: scale(0.98);
+        }
 
-        /* 6. 文字 */
-        font-size: 0.9rem;
-        font-weight: 300;
-        letter-spacing: 0.05em;
-        font-family: "Segoe UI", "PingFang SC", sans-serif;
+        a.grid-item:hover:not(:active)
+        {
+            /* 10. 动画过渡 */
+            transform: none;
+        }
 
-        /* 7. 视觉效果 */
-        opacity: 0.6;
-    }
+        .item-title
+        {
+            /* 6. 文字 */
+            font-size: 1.125rem;
+            letter-spacing: 0.05em;
+        }
 
-    .item-action
-    {
-        margin-top: 1rem;
-        font-size: 1rem;
-        color: #c9bdff;
-    }
+        .item-tr .item-title
+        {
+            /* 6. 文字 */
+            font-size: 1.625rem;
+        }
 
-    .item-status
-    {
-        margin-top: 1rem;
-        font-size: 0.875rem;
-        color: rgba(255, 255, 255, 0.5);
+        .item-sub,
+        .item-status
+        {
+            /* 3. 盒模型 - 间距 */
+            margin: 0;
+
+            /* 6. 文字 */
+            line-height: 1.6;
+
+            /* 7. 视觉效果 */
+            opacity: 0.85;
+        }
+
+        .grid-item:not(a) .item-sub
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: none;
+        }
+
+        .item-action
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            align-self: flex-end;
+
+            /* 3. 盒模型 - 间距 */
+            margin-top: 0.5rem;
+        }
     }
 </style>

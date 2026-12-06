@@ -360,6 +360,9 @@ const offsetMin: number = C.INF_RING_OFFSET_MIN_RATIO_P * C.INF_RING_COUNT_N * C
         display: flex;
         align-items: center;
         justify-content: center;
+        
+        /* 9. 交互 */
+        touch-action: none;
     }
 
     .contact-ring-content
@@ -384,6 +387,7 @@ const offsetMin: number = C.INF_RING_OFFSET_MIN_RATIO_P * C.INF_RING_COUNT_N * C
         /* 7. 视觉效果 */
         visibility: hidden;
     }
+
     .contact-ring-svg,
     .contact-ring-close-svg
     {
@@ -601,5 +605,18 @@ const offsetMin: number = C.INF_RING_OFFSET_MIN_RATIO_P * C.INF_RING_COUNT_N * C
 
         /* 10. 动画过渡 */
         transform: scale(1.1);
+    }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .contact-overlay-x
+        {
+            display: none;
+        }
+
+        .contact-overlay-x:hover
+        {
+            display: none;
+        }
     }
 </style>

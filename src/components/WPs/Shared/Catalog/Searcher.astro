@@ -720,4 +720,13 @@ const { placeholder = "搜索..." } = Astro.props;
         /* 9. 交互 */
         cursor: pointer;
     }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .catalog-search
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            width: 95vw;
+        }
+    }
 </style>

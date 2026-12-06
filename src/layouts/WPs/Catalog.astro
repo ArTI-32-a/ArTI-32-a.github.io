@@ -30,6 +30,10 @@ import { EventName as EN } from "@/utils/Common/Event";
             </slot>
         </header>
 
+        <slot name="index" />
+
+        <PullRod />
+
         <article class="catalog-wrapper">
             <div class="catalog-body">
                 <slot name="article">
@@ -50,8 +54,6 @@ import { EventName as EN } from "@/utils/Common/Event";
                 {"<<"}
             </Button>
         </Menu>
-
-        <PullRod />
 
         <Footer />
     </body>
@@ -176,5 +178,27 @@ import { EventName as EN } from "@/utils/Common/Event";
 
         /* 5. 背景与阴影 */
         background: linear-gradient(to bottom, var(--site-bg) 0%, transparent 100%);
+    }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        body
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            --catalog-index-height: 4rem;
+            --beam-handle-height: 3rem;
+            --catalog-tree-height: calc(
+                100dvh
+                - var(--header-height)
+                - var(--catalog-index-height)
+                - var(--beam-handle-height)
+            );
+        }
+
+        .catalog-wrapper
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            height: var(--catalog-tree-height);
+        }
     }
 </style>

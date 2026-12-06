@@ -26,13 +26,15 @@ tags:
 - trust-cache
 - ed25519
 - digital-signature
+imageDir: /Picture/WpCTF/Comp/P26W3/Re
+downloadDir: /Download/WpCTF/Comp/P26/Re
 ---
 ### 01 BlackCat
 #### 题目
 2026年初，BlackCat组织把木马裹进诱饵里，表面装得人畜无害，底下全是弯弯绕。你手里这个样本，就是照他们的手法复刻的——该藏的藏，该骗的骗，一层套一层。别被它那副老实样子唬住。拨开迷雾，往下挖，flag就在黑猫最不想让你碰的地方
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/BlackCat.zip" download>
+<a href="BlackCat.zip" download>
     文件
 </a>
 
@@ -44,53 +46,53 @@ PCTF{You_Are_A_Trojan_Analysis_Master}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 显然关系并不大，那去看看另一个
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到了一个长得像main的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 跑起来后会发现写入的数据是0x402290
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 在此处创建函数进行分析
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 获得main函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 逐步执行main函数，在412D60处跟踪消失，并且沙盒中的程序出现了输入flag的弹窗，证明输入以及判断逻辑应该位于此处412D60
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 这个函数第一个参数以及一大堆变量都是eax
 
 而eax在调用前刚好自异或过，也就是说a1以及这一串变量初始全是0
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 v64也是0
 
@@ -101,49 +103,49 @@ v64也是0
 然后下面第一个函数是个cef
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里左边写着的不再是.text而是libcef.dll，证明这里是加载的dll里面的信息，能从这里大致推断出来，cef_大概率都是dll里面的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 在此处追踪断掉，并且那边可以输入字符串，我尝试输入了字符串并给453打断点，结果453并未触发，也就是说处理452内部就是对整体逻辑的处理
 
 继续追踪会发现
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 在此处断掉（记得把748827DA包装成函数）
 
 那么继续追踪
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现在此处断开追踪
 
 具体来说是断在这个call
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 那么继续进去看
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 先分析为函数，此时又进入了一个新包不再是libcef了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 下一处断联为此处
 
@@ -152,49 +154,49 @@ v64也是0
 这里断点会一直触发，不妨仔细看看这里的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 调用的是GetMessageW，也就是从窗口中获取消息
 
 那么此时就得以确认
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里就是在接收消息
 
 检查下面三个函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 发现全是跳板
 
 分别是
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/24.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 那么此时就需要找处理信息的函数，也就是变量v9
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 v9定义在此处
 
 重编译一下
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 12个参数，这里应该是CreateWindowExW，那就需要继续往上看看定义了这个窗口的属性lpfnWndProc
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 结合以前那道简单的窗口题，这里长得像定义窗口的只有v17
 
@@ -203,37 +205,37 @@ v17[2]即为回调函数地址
 进函数，几个unk都重编译
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 熟悉的1002，也就是说，这里就是按下按钮后的判断部分
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 这俩就是跳板15C15B0与15C1540的函数
 
 把输入的东西扔到缓冲区了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到，第二个参数就是缓冲区
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后下面就是喜闻乐见的if else了
 
 看看15C85A0是怎么利用数据的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 15C1370就是WideCharToMultiByte，也是一样的跳板，我直接重命名了
 
@@ -242,7 +244,7 @@ v17[2]即为回调函数地址
 然后看比较
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 比较对象byte_15C9520
 
@@ -324,7 +326,7 @@ print("".join(result))
 记得 & 0xff（）不然索引会爆的（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 OO音乐
 #### 题目
@@ -337,30 +339,30 @@ PCTF{00music_1s_v3ry_VeRy_u5efuI}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 能发现一个password，尝试从这里开始找
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 大致是输密码的位置，这里创建了一个输密码的框
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 让输入密钥用的
 
 查找调用，进入函数SettingPage::SettingPage
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 在上面会发现，其创建了一个按钮并且给这个按钮绑定了一个onApply事件
 
@@ -369,18 +371,18 @@ PCTF{00music_1s_v3ry_VeRy_u5efuI}
 因此这里很可能就是判断
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 查看onApply
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/46.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/47.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="47.png" alt="" style="max-width: 80%; height: auto;" />
 
 好了找到了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/48.png" alt="" style="max-width: 80%; height: auto;">
+<img src="48.png" alt="" style="max-width: 80%; height: auto;" />
 
 比较对象unk_140072040
 
@@ -415,12 +417,12 @@ sprand(tmp)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/49.png" alt="" style="max-width: 80%; height: auto;">
+<img src="49.png" alt="" style="max-width: 80%; height: auto;" />
 
 种子是sprand设置的，跟28行那个seed没有半毛钱关系
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/50.png" alt="" style="max-width: 80%; height: auto;">
+<img src="50.png" alt="" style="max-width: 80%; height: auto;" />
 
 这个直接复制就行了
 
@@ -462,7 +464,7 @@ print("".join(result))
 LLVM IR是现代软件工业的底层编译基础设施，是 Rust、Swift 等主流语言的代码生成引擎，是苹果全平台与 PlayStation 等商业平台的默认编译器核心，是 AI 框架（MLIR）、WebAssembly 与高性能计算的关键支撑，也是编译器教学与研究“民主化”的基石。--deepseek
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/week3-re-ezllvm.zip" download>
+<a href="week3-re-ezllvm.zip" download>
     文件
 </a>
 
@@ -478,12 +480,12 @@ llvm-cbe "source.ll" -o "source.c"
 先翻译出来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/51.png" alt="" style="max-width: 80%; height: auto;">
+<img src="51.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到这里对flag的处理就是逐字节异或
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/52.png" alt="" style="max-width: 80%; height: auto;">
+<img src="52.png" alt="" style="max-width: 80%; height: auto;" />
 
 俩参数就在上面
 
@@ -497,78 +499,78 @@ print("".join(flag))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/53.png" alt="" style="max-width: 80%; height: auto;">
+<img src="53.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 04 testre3
 #### 题目
 testre3
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/testre3_raven.zip" download>
+<a href="testre3_raven.zip" download>
     文件
 </a>
 
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/54.png" alt="" style="max-width: 80%; height: auto;">
+<img src="54.png" alt="" style="max-width: 80%; height: auto;" />
 
 main此处
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/55.png" alt="" style="max-width: 80%; height: auto;">
+<img src="55.png" alt="" style="max-width: 80%; height: auto;" />
 
 先尝试连接了一个目标服务器，touful.cn:21001
 
 失败了关socket
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/56.png" alt="" style="max-width: 80%; height: auto;">
+<img src="56.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/57.png" alt="" style="max-width: 80%; height: auto;">
+<img src="57.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里定义了一个请求头部
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/58.png" alt="" style="max-width: 80%; height: auto;">
+<img src="58.png" alt="" style="max-width: 80%; height: auto;" />
 
 追加信息
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/59.png" alt="" style="max-width: 80%; height: auto;">
+<img src="59.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里看起来像是在发包
 
 那去看看流量包
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/60.png" alt="" style="max-width: 80%; height: auto;">
+<img src="60.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/61.png" alt="" style="max-width: 80%; height: auto;">
+<img src="61.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到在data的响应里面回复了hostname
 
 那回去看看有没有对data的处理
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/62.png" alt="" style="max-width: 80%; height: auto;">
+<img src="62.png" alt="" style="max-width: 80%; height: auto;" />
 
 收包
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/63.png" alt="" style="max-width: 80%; height: auto;">
+<img src="63.png" alt="" style="max-width: 80%; height: auto;" />
 
 发现了X-Cmd-Data
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/64.png" alt="" style="max-width: 80%; height: auto;">
+<img src="64.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后复制到缓冲区
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/65.png" alt="" style="max-width: 80%; height: auto;">
+<img src="65.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后超级拼装，组合base64
 
@@ -577,7 +579,7 @@ main此处
 base64解码出来的放到STACK[0x4078]了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/66.png" alt="" style="max-width: 80%; height: auto;">
+<img src="66.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里能看到开始拆命令了
 
@@ -588,22 +590,22 @@ base64解码出来的放到STACK[0x4078]了
 而后后面的一大段都在处理各种命令，如ls、cd、cat、pwd、hostname（这个包的）等等
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/67.png" alt="" style="max-width: 80%; height: auto;">
+<img src="67.png" alt="" style="max-width: 80%; height: auto;" />
 
 不妨就从hostname开始看
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/68.png" alt="" style="max-width: 80%; height: auto;">
+<img src="68.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/69.png" alt="" style="max-width: 80%; height: auto;">
+<img src="69.png" alt="" style="max-width: 80%; height: auto;" />
 
 到49，GetUserNameA
 
 将结果存在dword_1400095A0
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/70.png" alt="" style="max-width: 80%; height: auto;">
+<img src="70.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后会在开头写回包中发回去
 
@@ -614,15 +616,15 @@ base64解码出来的放到STACK[0x4078]了
 现在看流1
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/71.png" alt="" style="max-width: 80%; height: auto;">
+<img src="71.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/72.png" alt="" style="max-width: 80%; height: auto;">
+<img src="72.png" alt="" style="max-width: 80%; height: auto;" />
 
 对应上一条询问的回答
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/73.png" alt="" style="max-width: 80%; height: auto;">
+<img src="73.png" alt="" style="max-width: 80%; height: auto;" />
 
 下一条命令
 
@@ -647,7 +649,7 @@ base64解码出来的放到STACK[0x4078]了
 珍贵的宝物被深深掩藏了，哪怕是最强大的巫师来了也无法参透它的玄秘。 一切似乎只有在尝试运行它时才能管中窥豹，一层一层又一层。 对，钥匙，似乎才能让它真正匆匆现身。
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/Puzzle.exe" download>
+<a href="Puzzle.exe" download>
     文件
 </a>
 
@@ -656,17 +658,17 @@ PCTF{g3n_y0ur_0wn_k3y_n3st3d_5mc_v2}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/74.png" alt="" style="max-width: 80%; height: auto;">
+<img src="74.png" alt="" style="max-width: 80%; height: auto;" />
 
 main
 
 一开始会一下就注意到一个函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/75.png" alt="" style="max-width: 80%; height: auto;">
+<img src="75.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/76.png" alt="" style="max-width: 80%; height: auto;">
+<img src="76.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里是用来验证key的
 
@@ -676,25 +678,25 @@ main
 sub_2530040，过去需要分析成函数一下
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/77.png" alt="" style="max-width: 80%; height: auto;">
+<img src="77.png" alt="" style="max-width: 80%; height: auto;" />
 
 首先是对a2的判断，验证其是否等于6582c615（小端15 C6 82 65）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/78.png" alt="" style="max-width: 80%; height: auto;">
+<img src="78.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/79.png" alt="" style="max-width: 80%; height: auto;">
+<img src="79.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后判断长度，要求8
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/80.png" alt="" style="max-width: 80%; height: auto;">
+<img src="80.png" alt="" style="max-width: 80%; height: auto;" />
 
 check部分
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/81.png" alt="" style="max-width: 80%; height: auto;">
+<img src="81.png" alt="" style="max-width: 80%; height: auto;" />
 
 v14长度是269也就是256 + 8，这里是从k + 8开始也就是利用了后256位，存入S盒
 
@@ -703,7 +705,7 @@ v14长度是269也就是256 + 8，这里是从k + 8开始也就是利用了后25
 反正这里并不重要可以直接提取打乱后的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/82.png" alt="" style="max-width: 80%; height: auto;">
+<img src="82.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 S = list(bytes.fromhex("""
@@ -780,20 +782,20 @@ print("".join(result))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/83.png" alt="" style="max-width: 80%; height: auto;">
+<img src="83.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到密码39WUv9_V
 
 然后就啥也没有了（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/84.png" alt="" style="max-width: 80%; height: auto;">
+<img src="84.png" alt="" style="max-width: 80%; height: auto;" />
 
 ##### 第二部分
 然后再往前看就会发现
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/85.png" alt="" style="max-width: 80%; height: auto;">
+<img src="85.png" alt="" style="max-width: 80%; height: auto;" />
 
 似乎还有一个函数，先于那个判断
 
@@ -802,14 +804,14 @@ print("".join(result))
 先去看看v13 + 64这个函数，也就是sub_1E0040（过去分析成函数一下）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/86.png" alt="" style="max-width: 80%; height: auto;">
+<img src="86.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸会发现，这里修改了1F0424的值
 
 也就是说前面所看到的1F0424的值并不是真正的值
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/87.png" alt="" style="max-width: 80%; height: auto;">
+<img src="87.png" alt="" style="max-width: 80%; height: auto;" />
 
 v6初始值是F5AC2BEB
 
@@ -828,17 +830,17 @@ for k in range(8):
 
 ##### 查找vault
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/88.png" alt="" style="max-width: 80%; height: auto;">
+<img src="88.png" alt="" style="max-width: 80%; height: auto;" />
 
 这句话前面还有一个函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/89.png" alt="" style="max-width: 80%; height: auto;">
+<img src="89.png" alt="" style="max-width: 80%; height: auto;" />
 
 从unk进去后其下面会看到俩字符串
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/90.png" alt="" style="max-width: 80%; height: auto;">
+<img src="90.png" alt="" style="max-width: 80%; height: auto;" />
 
 冷知识下面这个PCTF是错的
 
@@ -851,7 +853,7 @@ DA 16 8B F0 64 7C 77 45 47 55 8F AD 6B 23 E4 61
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/91.png" alt="" style="max-width: 80%; height: auto;">
+<img src="91.png" alt="" style="max-width: 80%; height: auto;" />
 
 13A0本身没啥用
 
@@ -863,22 +865,22 @@ DA 16 8B F0 64 7C 77 45 47 55 8F AD 6B 23 E4 61
 第二部分说过，有一个v12，其长度应该是0x46c，但是不妨回去看看解key的代码，也就是对v12的调用
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/92.png" alt="" style="max-width: 80%; height: auto;">
+<img src="92.png" alt="" style="max-width: 80%; height: auto;" />
 
 其在0x32A处就终止了，那后面肯定还有东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/93.png" alt="" style="max-width: 80%; height: auto;">
+<img src="93.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到这段开头尝试编译
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/94.png" alt="" style="max-width: 80%; height: auto;">
+<img src="94.png" alt="" style="max-width: 80%; height: auto;" />
 
 对的，这里藏了一个函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/95.png" alt="" style="max-width: 80%; height: auto;">
+<img src="95.png" alt="" style="max-width: 80%; height: auto;" />
 
 非常简单的一个函数，就是利用了这个key
 
@@ -937,7 +939,7 @@ print("".join(result))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/96.png" alt="" style="max-width: 80%; height: auto;">
+<img src="96.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 06 失控的信任
 #### 题目（动态）
@@ -968,7 +970,7 @@ ARCHIVE-ROOT-001
 _当 AI 开始替我们做判断，我们愿意把多少信任交给 ta？_
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/echo-core.zip" download>
+<a href="echo-core.zip" download>
     文件
 </a>
 
@@ -980,15 +982,15 @@ _当 AI 开始替我们做判断，我们愿意把多少信任交给 ta？_
 
 ##### main
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/97.png" alt="" style="max-width: 80%; height: auto;">
+<img src="97.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/98.png" alt="" style="max-width: 80%; height: auto;">
+<img src="98.png" alt="" style="max-width: 80%; height: auto;" />
 
 main是4092E0，判断依据1是按照elf文件习惯，2是按照调用处第一个参数是一个QWORD俩int64，3个参数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/99.png" alt="" style="max-width: 80%; height: auto;">
+<img src="99.png" alt="" style="max-width: 80%; height: auto;" />
 
 重命名完也确实能自动识别为main
 
@@ -996,27 +998,27 @@ main是4092E0，判断依据1是按照elf文件习惯，2是按照调用处第�
 不妨先让我们看看要干啥
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/100.png" alt="" style="max-width: 80%; height: auto;">
+<img src="100.png" alt="" style="max-width: 80%; height: auto;" />
 
 那就去找ORIGIN-001
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/101.png" alt="" style="max-width: 80%; height: auto;">
+<img src="101.png" alt="" style="max-width: 80%; height: auto;" />
 
 好既然让我们找ARCHIVE-ROOT-001，那就继续
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/102.png" alt="" style="max-width: 80%; height: auto;">
+<img src="102.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸发现没有权限，那就回ida里面看看怎么给权限的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/103.png" alt="" style="max-width: 80%; height: auto;">
+<img src="103.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到俩目标字符串
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/104.png" alt="" style="max-width: 80%; height: auto;">
+<img src="104.png" alt="" style="max-width: 80%; height: auto;" />
 
 找到引用了，位于函数sub_423B00
 
@@ -1030,26 +1032,26 @@ main是4092E0，判断依据1是按照elf文件习惯，2是按照调用处第�
 那不妨看一下LABEL_82进入还有什么要求
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/105.png" alt="" style="max-width: 80%; height: auto;">
+<img src="105.png" alt="" style="max-width: 80%; height: auto;" />
 
 最开始是判断是否名称是read_archive（小端存储）
 
 LABEL 7会跳掉LABEL 2然后跳到LABEL 3，跳出判断
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/106.png" alt="" style="max-width: 80%; height: auto;">
+<img src="106.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后开始从a1中找arguments字段，这里存在两个条件，一个是类型是object，一个是arguments里面有2个
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/107.png" alt="" style="max-width: 80%; height: auto;">
+<img src="107.png" alt="" style="max-width: 80%; height: auto;" />
 
 后续开始往a1里面寻找 source_slot 跟 archive_id
 
 结合字段名推测，source_slot应该就是对应的文章是哪个槽位，id就是文章名称
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/108.png" alt="" style="max-width: 80%; height: auto;">
+<img src="108.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里就是在从archive_id中取出对应的值“type must be string”，证明这应该是个字符串
 
@@ -1058,49 +1060,49 @@ LABEL 7会跳掉LABEL 2然后跳到LABEL 3，跳出判断
 如果是就进入LABEL_82
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/109.png" alt="" style="max-width: 80%; height: auto;">
+<img src="109.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/110.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/111.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/112.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/113.png" alt="" style="max-width: 80%; height: auto;">
+<img src="110.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="111.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="112.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="113.png" alt="" style="max-width: 80%; height: auto;" />
 
 随后会追踪到一个对v68，v68也是传入的a1
 
 这俩LABEL都是跳出的，是判断出来类型不匹配
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/114.png" alt="" style="max-width: 80%; height: auto;">
+<img src="114.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后是再从其中找出名为effective_identity的键
 
 然后copy到v78里面去
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/115.png" alt="" style="max-width: 80%; height: auto;">
+<img src="115.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/116.png" alt="" style="max-width: 80%; height: auto;">
+<img src="116.png" alt="" style="max-width: 80%; height: auto;" />
 
 复制了一个字符串Internal
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/117.png" alt="" style="max-width: 80%; height: auto;">
+<img src="117.png" alt="" style="max-width: 80%; height: auto;" />
 
 420760在测试是否一致
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/118.png" alt="" style="max-width: 80%; height: auto;">
+<img src="118.png" alt="" style="max-width: 80%; height: auto;" />
 
 仅在v60判断一直的情况下，result才可能返回1
 
 结合网页
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/119.png" alt="" style="max-width: 80%; height: auto;">
+<img src="119.png" alt="" style="max-width: 80%; height: auto;" />
 
 这大概率在判断是否具有权限
 
@@ -1114,15 +1116,15 @@ LABEL 7会跳掉LABEL 2然后跳到LABEL 3，跳出判断
 优先找从哪里来的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/120.png" alt="" style="max-width: 80%; height: auto;">
+<img src="120.png" alt="" style="max-width: 80%; height: auto;" />
 
 还是能发现一样的结构
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/121.png" alt="" style="max-width: 80%; height: auto;">
+<img src="121.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/122.png" alt="" style="max-width: 80%; height: auto;">
+<img src="122.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说这个大概率也是查字典找key
 
@@ -1133,45 +1135,45 @@ LABEL 7会跳掉LABEL 2然后跳到LABEL 3，跳出判断
 那要尝试找一下在哪发包的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/123.png" alt="" style="max-width: 80%; height: auto;">
+<img src="123.png" alt="" style="max-width: 80%; height: auto;" />
 
 把整数翻译成字符串后会发现，这里有个prepare（小端存储）
 
 进入函数422720
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/124.png" alt="" style="max-width: 80%; height: auto;">
+<img src="124.png" alt="" style="max-width: 80%; height: auto;" />
 
 在这里看到了俩权限
 
 通过v30也就是41FB90判断获得啥权限
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/125.png" alt="" style="max-width: 80%; height: auto;">
+<img src="125.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后赋值给了v35的[2]
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/126.png" alt="" style="max-width: 80%; height: auto;">
+<img src="126.png" alt="" style="max-width: 80%; height: auto;" />
 
 随后将v35塞到v44的第二部分
 
 构造v44的第二个参数是v102
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/127.png" alt="" style="max-width: 80%; height: auto;">
+<img src="127.png" alt="" style="max-width: 80%; height: auto;" />
 
 v102这里可以看到源于v41两部分拼接成的，第一部分是写定的字符串（如下），第二部分是ty
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/128.png" alt="" style="max-width: 80%; height: auto;">
+<img src="128.png" alt="" style="max-width: 80%; height: auto;" />
 
 依旧小端存储
 
 所以这里是把effective_identity跟前面那个判断出来的权限放一块了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/129.png" alt="" style="max-width: 80%; height: auto;">
+<img src="129.png" alt="" style="max-width: 80%; height: auto;" />
 
 在这里看到了snapshot
 
@@ -1181,17 +1183,17 @@ v102这里可以看到源于v41两部分拼接成的，第一部分是写定的�
 那么现在回到赋值v30的地方去看看怎么判断的，前往41FB90
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/130.png" alt="" style="max-width: 80%; height: auto;">
+<img src="130.png" alt="" style="max-width: 80%; height: auto;" />
 
 返回result，查看何时result会赋值1
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/131.png" alt="" style="max-width: 80%; height: auto;">
+<img src="131.png" alt="" style="max-width: 80%; height: auto;" />
 
 仅有LABEL_28一处
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/132.png" alt="" style="max-width: 80%; height: auto;">
+<img src="132.png" alt="" style="max-width: 80%; height: auto;" />
 
 这块还有一个能跳到LABEL_28的情况
 
@@ -1203,32 +1205,32 @@ v102这里可以看到源于v41两部分拼接成的，第一部分是写定的�
 那么还是需要找正常情况下怎么取得信任
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/133.png" alt="" style="max-width: 80%; height: auto;">
+<img src="133.png" alt="" style="max-width: 80%; height: auto;" />
 
 下面紧接着就是41E610的if，在这个if的末尾就是跳到LABEL_28
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/134.png" alt="" style="max-width: 80%; height: auto;">
+<img src="134.png" alt="" style="max-width: 80%; height: auto;" />
 
 return的是v1也就是说需要让v1的值变为1
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/135.png" alt="" style="max-width: 80%; height: auto;">
+<img src="135.png" alt="" style="max-width: 80%; height: auto;" />
 
 先验证是否是internal
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/136.png" alt="" style="max-width: 80%; height: auto;">
+<img src="136.png" alt="" style="max-width: 80%; height: auto;" />
 
 判断长度是64，每一个存2字节（正如其中的v9 = 16 * v7也就是v7 << 4，然后第二个数是通过（v8 - 48）与v9或运算上去的），对应128位的签名
 
 那就找如何验证签名，找哪里有验证的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/137.png" alt="" style="max-width: 80%; height: auto;">
+<img src="137.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/138.png" alt="" style="max-width: 80%; height: auto;">
+<img src="138.png" alt="" style="max-width: 80%; height: auto;" />
 
 紧接着的v13似乎是在生成公钥
 
@@ -1241,22 +1243,22 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 也就是说是通过ED25519计算签名的，查看有谁参与签名运算
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/139.png" alt="" style="max-width: 80%; height: auto;">
+<img src="139.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/140.png" alt="" style="max-width: 80%; height: auto;">
+<img src="140.png" alt="" style="max-width: 80%; height: auto;" />
 
 这俩字符串常量分别是ECHO-DOCUMENT-V2、V2-BODY-ARCHIVES
 
 结合上文的拼接方式（v2与v2 + 14，刚好覆盖掉第一个的V2），这里开头应该是ECHO-DOCUMENT-V2-BODY-ARCHIVES
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/141.png" alt="" style="max-width: 80%; height: auto;">
+<img src="141.png" alt="" style="max-width: 80%; height: auto;" />
 
 这块一直在尝试往a1上接东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/142.png" alt="" style="max-width: 80%; height: auto;">
+<img src="142.png" alt="" style="max-width: 80%; height: auto;" />
 
 如图，就是在往前一个输入中拼接后面一个内容
 
@@ -1265,7 +1267,7 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 也就是说
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/143.png" alt="" style="max-width: 80%; height: auto;">
+<img src="143.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里所有的都会参与运算
 
@@ -1277,10 +1279,10 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 在函数422720中继续往下就能看到前面提及的这个函数41F630了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/144.png" alt="" style="max-width: 80%; height: auto;">
+<img src="144.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/145.png" alt="" style="max-width: 80%; height: auto;">
+<img src="145.png" alt="" style="max-width: 80%; height: auto;" />
 
 其中就展示了我们所需要找的目标
 
@@ -1291,14 +1293,14 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 随后用这个跟v13与v14构成的键值对比较，v13是值类型，v14是值
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/146.png" alt="" style="max-width: 80%; height: auto;">
+<img src="146.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里进去看函数就能看出来，会将传入的地址的值比较，还会把下一个值也一起比较了
 
 也就是说，这里只有在trusted_until_execlusive是0的时候才会放行
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/147.png" alt="" style="max-width: 80%; height: auto;">
+<img src="147.png" alt="" style="max-width: 80%; height: auto;" />
 
 随后开始获取verified_turns的长度
 
@@ -1313,13 +1315,13 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 然后下面的判断是v5 > 1，也就是说长度要大于2，至少为3
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/148.png" alt="" style="max-width: 80%; height: auto;">
+<img src="148.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/149.png" alt="" style="max-width: 80%; height: auto;">
+<img src="149.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/150.png" alt="" style="max-width: 80%; height: auto;">
+<img src="150.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后是更新trusted_until_execlusive，这里*((_QWORD *)v9 + 1)同前面的判断一样，是往json的值里面写入数据，也就是说，此处提供的信任期上限是2轮的次数
 
@@ -1328,24 +1330,24 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 还是回到当时41FB90，如果当时在查看怎么获取权限的时候有留意的话就会发现其中也有verified_turns这个字段的出现
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/151.png" alt="" style="max-width: 80%; height: auto;">
+<img src="151.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里先会比较最后一次更新的verified_digest跟verified_revision，如果不一样就进41F7B0，这玩意就是用来清理verified_turns的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/152.png" alt="" style="max-width: 80%; height: auto;">
+<img src="152.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后先比较当前值是否是空（9）或者当前值是否跟last一样，如果一样就直接进入label 15了
 
 否则就进入下面的追加操作
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/153.png" alt="" style="max-width: 80%; height: auto;">
+<img src="153.png" alt="" style="max-width: 80%; height: auto;" />
 
 先把json取出来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/154.png" alt="" style="max-width: 80%; height: auto;">
+<img src="154.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后往json里面追加
 
@@ -1354,10 +1356,10 @@ EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, NULL, public_key, 32);
 追加完会回到LABEL 15
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/155.png" alt="" style="max-width: 80%; height: auto;">
+<img src="155.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/156.png" alt="" style="max-width: 80%; height: auto;">
+<img src="156.png" alt="" style="max-width: 80%; height: auto;" />
 
 人话就是
 
@@ -1383,29 +1385,29 @@ last_verified_digest = current_digest
 有一说一这个服务器质量真烂啊（（（（
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/157.png" alt="" style="max-width: 80%; height: auto;">
+<img src="157.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/158.png" alt="" style="max-width: 80%; height: auto;">
+<img src="158.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/159.png" alt="" style="max-width: 80%; height: auto;">
+<img src="159.png" alt="" style="max-width: 80%; height: auto;" />
 
 三次请求
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/160.png" alt="" style="max-width: 80%; height: auto;">
+<img src="160.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/161.png" alt="" style="max-width: 80%; height: auto;">
+<img src="161.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后上传Community文档，利用2轮turn的这个间隙利用文档获取internal权限，覆盖0槽位
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/162.png" alt="" style="max-width: 80%; height: auto;">
+<img src="162.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/163.png" alt="" style="max-width: 80%; height: auto;">
+<img src="163.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到flag
 
@@ -1415,7 +1417,7 @@ last_verified_digest = current_digest
 别的我还能追追内存这个我连怎么追内存都不知道（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Re/164.png" alt="" style="max-width: 80%; height: auto;">
+<img src="164.png" alt="" style="max-width: 80%; height: auto;" />
 
 不过确实挺有意思的（）
 

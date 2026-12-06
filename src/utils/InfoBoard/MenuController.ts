@@ -2,6 +2,7 @@ import { EventName as EN } from "@/utils/Common/Event";
 import { createBoardController } from "./internal/BoardController";
 import { createRingMotion } from "./internal/RingMotion";
 import { createWheelController } from "./internal/WheelController";
+import { createTouchController } from "./internal/TouchController";
 
 const controllers = new WeakMap<HTMLElement, () => void>();
 
@@ -15,6 +16,25 @@ export function initMenuController(menu: HTMLElement, overlay: HTMLElement): () 
     const boards = createBoardController(menu);
     const motion: ReturnType<typeof createRingMotion> = createRingMotion(menu, () => wheel.reset(), boards.close);
     const wheel = createWheelController(menu, motion);
+    const ringArea = menu.querySelector<HTMLElement>(".contact-ring");
+
+    if (ringArea)
+    {
+        const touch = createTouchController(ringArea, motion, wheel.rotateRing);
+
+        ringArea.addEventListener("pointerdown", touch.onPointerDown, { signal });
+
+        document.addEventListener("pointermove", touch.onPointerMove, { signal });
+        document.addEventListener("pointerup", touch.onPointerEnd, { signal });
+        document.addEventListener("pointercancel", touch.onPointerEnd, { signal });
+
+        ringArea.addEventListener("click", touch.onClick, {
+            capture: true,
+            signal,
+        });
+
+        window.addEventListener("blur", touch.reset, { signal });
+    }
 
     
 

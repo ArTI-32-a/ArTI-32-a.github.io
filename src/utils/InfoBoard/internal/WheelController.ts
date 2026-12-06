@@ -276,16 +276,31 @@ export function createWheelController(
         if (event.button !== 0) return;
         leftPressed = true;
         suppressClick = false;
+
+        if (event.pointerType === "touch")
+        {
+            return;
+        }
     }
 
     function onPointerUp(event: PointerEvent): void
     {
         if (event.button === 0) leftPressed = false;
+
+        if (event.pointerType === "touch")
+        {
+            return;
+        }
     }
 
-    function onPointerCancel(): void
+    function onPointerCancel(event: PointerEvent): void
     {
         leftPressed = false;
+
+        if (event.pointerType === "touch")
+        {
+            return;
+        }
     }
 
     function onBlur(): void
@@ -311,5 +326,15 @@ export function createWheelController(
         onBlur();
     }
 
-    return { reset: resetWheelTarget, onWheel, onPointerDown, onPointerUp, onPointerCancel, onBlur, onClick, dispose };
+    return {
+        reset: resetWheelTarget,
+        rotateRing,
+        onWheel,
+        onPointerDown,
+        onPointerUp,
+        onPointerCancel,
+        onBlur,
+        onClick,
+        dispose,
+    };
 }

@@ -148,10 +148,25 @@ export function createRingMotion(
 
     return {
         open: openMenu,
+
         close: closeMenu,
+
         zoom,
         dispose,
+        
         get isOpen() { return isOpen; },
         get isReady() { return geometryPhase === "open"; },
+        get outerRadius(): number
+        {
+            return C.INF_RING_COUNT_N * C.INF_RING_RADIUS_UNIT_V + currentOffset;
+        },
+
+        setOuterRadius(radius: number): void
+        {
+            const base = C.INF_RING_COUNT_N * C.INF_RING_RADIUS_UNIT_V;
+
+            zoom(radius - base - targetOffset);
+        },
     };
+
 }

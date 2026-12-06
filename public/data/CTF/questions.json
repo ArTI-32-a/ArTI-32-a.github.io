@@ -15,6 +15,18 @@
         "06 来签个到吧",
         "07 百景图"
     ],
+    "competition/pctf---2026/pcryptow3": [
+        "01 BrokenTelemetry",
+        "02 ROCA",
+        "03 badsigner",
+        "04 doxc坏了？",
+        "05 ezECDSA",
+        "06 三拍回声",
+        "07 余数同源",
+        "08 抹零",
+        "09 签名的艺术",
+        "10 线性余波"
+    ],
     "competition/pctf---2026/pmiscw1": [
         "01 Ez4N6(I)",
         "02 it is so easy",

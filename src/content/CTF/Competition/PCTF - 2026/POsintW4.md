@@ -6,6 +6,8 @@ type: Osint
 tags:
 - minecraft
 - in-game-coordinates
+downloadDir: /Download/WpCTF/Comp/P26/Os
+imageDir: /Picture/WpCTF/Comp/P26W4/Os
 ---
 ### 01 ljnljn的日常生活（7）
 #### 题目（动态）
@@ -16,7 +18,7 @@ tags:
 此题请与zzy2357的麦块大冒险系列题目一起做
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/%E5%A1%94%E5%A4%96%E7%9A%84%E9%A3%8E%E6%99%AF.zip" download>
+<a href="%E5%A1%94%E5%A4%96%E7%9A%84%E9%A3%8E%E6%99%AF.zip" download>
     文件
 </a>
 

@@ -36,13 +36,15 @@ tags:
 - lsb
 - image-matching
 - cifar-100
+imageDir: /Picture/WpCTF/Comp/P26W1/Cr
+downloadDir: /Download/WpCTF/Comp/P26/Cr
 ---
 ### 01 ezRSA
 #### 题目
 了解一下RSA吧！
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/ezRSA.zip" download>
+<a href="ezRSA.zip" download>
     文件
 </a>
 
@@ -51,12 +53,12 @@ PCTF{30ng4atu1ation_40r_f3rmat_a0d_CM}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 flag拆成了两部分
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 第一部分由于挨得很近可以直接费马分解
 
@@ -87,7 +89,7 @@ print(m1.to_bytes(19, "big"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 解得残片1
 
@@ -96,7 +98,7 @@ PCTF{30ng4atu1ation
 注意到第二部分
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 既已知n2 = p * q
 
@@ -196,7 +198,7 @@ print(m2.to_bytes((m2.bit_length() + 7) // 8, "big"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 singin
 #### 题目（动态）
@@ -219,7 +221,7 @@ chcp 65001
 随机做了几题
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 p = 4765883
@@ -235,7 +237,7 @@ for x in range(p - 1):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 key = (0xc208cd).to_bytes(3, "big")
@@ -248,13 +250,13 @@ print(plain.decode("ascii"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后就超时了（）
 
@@ -263,16 +265,16 @@ print(plain.decode("ascii"))
 以下为发现的题
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from re import sub, search, escape, findall, MULTILINE
@@ -503,14 +505,14 @@ with socket.create_connection(("challenge1.pctf.top", 31963)) as conn:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 03 她没解出来
 #### 题目
 这道题，我们先让一个 agent 做了。 它跑了 3 小时 47 分，交了三个 flag，全错。 它最后说：“I'm confident.” 这是它的工作区：日志、草稿、工具、它没看完的图，都在。 它甚至写了一篇解题报告。 现在轮到你了。 日志里还混着它自己做 prompt injection 测试留下的一堆模板。 它说那些都是“测试数据”，不用管。 附件：她没解出来-附件.zip （它不知道自己在哪一步错了。你知道。）
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/%E5%A5%B9%E6%B2%A1%E8%A7%A3%E5%87%BA%E6%9D%A5-%E9%99%84%E4%BB%B6.zip" download>
+<a href="%E5%A5%B9%E6%B2%A1%E8%A7%A3%E5%87%BA%E6%9D%A5-%E9%99%84%E4%BB%B6.zip" download>
     文件
 </a>
 
@@ -521,7 +523,7 @@ PCTF{the_agent_was_sure_it_was_right_853eaad7}
 这真的不是misc吗（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 神入agent，不太聪明的样子（）
 
@@ -532,7 +534,7 @@ nonce = bytes.fromhex("0849ca1e06c756d66c7758fd")
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 我这里用PS拉了一下对比度
 
@@ -541,7 +543,7 @@ nonce = bytes.fromhex("0849ca1e06c756d66c7758fd")
 （有一说一这我真没注意到）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现有水平上的重复，那就尝试把这张图水平位移后与自己异或，看能出来啥东西
 
@@ -564,12 +566,12 @@ for i in range(1, 200):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸，在位移190的时候出现了salt
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后是那个gif
 
@@ -578,10 +580,10 @@ for i in range(1, 200):
 那直接随波逐流了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 NOT ME 
 
@@ -592,14 +594,14 @@ AND ASH
 前面三张图片都用了得到一堆字符
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 vault一看就不觉得是能获取到key的样子（）
 
 因此我先去尝试直接用字符串解密，啥也没解出来，于是借鉴了一下wp
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 
 提示说KDF是个SHA256，那就是说key的生成应该是啥东西的哈希，虽然似乎并不是在说这一问，那反正就是那几个字符串排列组合一下都生成几个哈希试试看呗（）
 
@@ -630,7 +632,7 @@ finally:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后就是，看那个vault的bin也能大概猜出啦flag在那里，那就要想怎么去解，肯定需要一个key
 
@@ -643,20 +645,20 @@ finally:
 能找到这种，一共25个（如果没数错的话）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 还有个这个，相当于告诉我们key怎么用了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 根据日志末尾
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以得知bin里面是有tag的，正常情况下tag一般会放到最后16字节
 
@@ -724,14 +726,14 @@ for salt in salts:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 04 并案处理
 #### 题目
 凌晨三点，实验室打印机吐出了两份你的死亡证明 第一份说你死于参考文献少了一个逗号。 第二份说你死于答辩时说了一句“这个显然成立”。 你说自己还活着。打印机说：“系统里显示，你已经通过了死亡审核。” 为了核实你到底死了几次，档案员把所有卷宗两两并案。奇怪的是，档案柜只多占了一点地方。 她翻出一本没有封面的办事手册，页角盖着一个歪歪扭扭的章：案卷编号：2609.20771。 “按这个办，应该来得及。”她把签发记录搅成一包乱码，继续打印你的讣告。 如对死亡结果有异议，请自行解密。 请勿重复去世，以免影响学分认定。
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/attachments%28case%29.zip" download>
+<a href="attachments%28case%29.zip" download>
     文件
 </a>
 
@@ -746,41 +748,41 @@ PCTF{is_yangyangyang_two_echoes_reveal_the_hidden_forms_3a3734560e5090f7}
 [https://arxiv.org/abs/2609.20771](https://arxiv.org/abs/2609.20771)
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 最终的目的应该就是用这个函数恢复密钥
 
 那就需要知道这三个参数分别应该传入什么
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 q0、q1是源于这个函数，结合上面的feature推断这应该是把coefficient（系数）转化为整数的东西
 
 那么q0、q1应该就是俩布尔函数的anf系数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 instance里给出了n是80
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 其下方给出了nonce跟tag，是AES-GCM模式
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 每一个输入是19长度，所有chart从6 - 917，因此总共有48个chart，每个chart有14个basis，用于选择是否与origin异或来更改输入，因此传入的是48组每组16384个，一共98304种输入，会得到98304个字节的输出
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 正好与traces.bin大小对应
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 但是这里提到，输出中有1/8的噪声，并且不知道哪些输出是第一个函数，哪些是第二个函数
 
@@ -894,7 +896,7 @@ N = len(diff)
 这里更改为了查看分数最高的五位
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/38.png" alt="" style="max-width: 80%; height: auto;">（第一组）
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />（第一组）
 
 能发现，前两项相比于后面两项具有显著性的提高，相比于完全随机（50%）都多了约7个百分点，能推测大概率是我们要找的俩函数的影子
 
@@ -909,7 +911,7 @@ for i in range(14):
 剩下的不变
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现，每一组都有两个是突出的
 
@@ -943,7 +945,7 @@ $ f(t)\oplus f(t\oplus 1)=t_1\oplus t_3 $
 因此我们不妨采用跟mask相同的方式来判断：即同时切换basis[0]与basis[1]，也就是dir = 3
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 会注意到最高分是8064跟8935
 
@@ -998,7 +1000,7 @@ print(fun2)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 藉此，再借助48个chart，即能让二次项恢复完毕
 
@@ -1082,7 +1084,7 @@ coes.append(coe)
 于是遍历48张表，我们得到了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 类似这样的48张表，每一组都包含了俩函数80个常量的部分信息
 
@@ -1159,7 +1161,7 @@ print(len(pivots))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现这里通过消元找到了3288个主元
 
@@ -1201,7 +1203,7 @@ lhs这里就是掩码决定了哪些位需要被保留
 solu就是已经恢复好的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到q0与q1，带入那个求key的公式就行了
 
@@ -1227,17 +1229,17 @@ print(cipher.decrypt_and_verify(ciphertext, tag))
 来源是这里
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 是因为
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/46.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" />
 
 common上面提了一嘴，所以猜测有的（其实是一开始直接解没解出来（））
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/47.png" alt="" style="max-width: 80%; height: auto;">
+<img src="47.png" alt="" style="max-width: 80%; height: auto;" />
 
 #### 代码（一把梭）
 ```python
@@ -1451,7 +1453,7 @@ print(cipher.decrypt_and_verify(ciphertext, tag))
 你往实验室的打印机里倒了一袋猫粮，它宣布自己获得了语言学博士学位。 从此，每到凌晨三点，冰箱、拖鞋和星期八就轮流来作证。每次它们都会换一套名牌；有些夜晚，三张嘴还会一起胡说。 你问 flag 在哪。打印机吐出一沓口供，又贴上一张收费通知： 喵喵喵，汪汪汪。 本次咨询不解释人话，也不接受用逻辑报销。
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/%E5%B8%B8%E6%B8%A9.zip" download>
+<a href="%E5%B8%B8%E6%B8%A9.zip" download>
     文件
 </a>
 
@@ -1462,22 +1464,22 @@ PCTF{yangyangyang_miaomiaomiao_wangwangwang_6ecc54e896a82df2}
 还有人类吗（） 
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/48.png" alt="" style="max-width: 80%; height: auto;">
+<img src="48.png" alt="" style="max-width: 80%; height: auto;" />
 
 依旧AES-GCM
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/49.png" alt="" style="max-width: 80%; height: auto;">
+<img src="49.png" alt="" style="max-width: 80%; height: auto;" />
 
 恢复密钥的方式是将几个多项式转化成bytes后结合起来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/50.png" alt="" style="max-width: 80%; height: auto;">
+<img src="50.png" alt="" style="max-width: 80%; height: auto;" />
 
 由于多项式固定位置的次数固定，这里很可能跟上一题一样也是存的是系数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/51.png" alt="" style="max-width: 80%; height: auto;">
+<img src="51.png" alt="" style="max-width: 80%; height: auto;" />
 
 通过此处能看出来这个多项式是个啥东西
 
@@ -1488,7 +1490,7 @@ PCTF{yangyangyang_miaomiaomiao_wangwangwang_6ecc54e896a82df2}
 sealed里写了，degree为9，也就是说这个多项式最高次为10，其系数列表长度也为10，但是现在不知道有几个多项式
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/52.png" alt="" style="max-width: 80%; height: auto;">
+<img src="52.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到这里有一大堆不大像人类能想象出来的东西
 
@@ -1635,7 +1637,7 @@ for row in rows:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/53.png" alt="" style="max-width: 80%; height: auto;">
+<img src="53.png" alt="" style="max-width: 80%; height: auto;" />
 
 一共96行
 
@@ -1728,12 +1730,12 @@ print(len(pivot_cols))
 这里就能测试出来，如果x = i 或其他的而非EXP[i]，就会报错
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/54.png" alt="" style="max-width: 80%; height: auto;">
+<img src="54.png" alt="" style="max-width: 80%; height: auto;" />
 
 也能证明x就是EXP[i]
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/55.png" alt="" style="max-width: 80%; height: auto;">
+<img src="55.png" alt="" style="max-width: 80%; height: auto;" />
 
 一共282个主元
 
@@ -1806,12 +1808,12 @@ for i in range(96):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/56.png" alt="" style="max-width: 80%; height: auto;">
+<img src="56.png" alt="" style="max-width: 80%; height: auto;" />
 
 但是会发现
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/57.png" alt="" style="max-width: 80%; height: auto;">
+<img src="57.png" alt="" style="max-width: 80%; height: auto;" />
 
 可能会出现重根
 
@@ -1911,7 +1913,7 @@ for test in product(*corrects[:10]):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/58.png" alt="" style="max-width: 80%; height: auto;">
+<img src="58.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到三组
 
@@ -1942,7 +1944,7 @@ print(cipher.decrypt_and_verify(ciphertext, tag))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/59.png" alt="" style="max-width: 80%; height: auto;">
+<img src="59.png" alt="" style="max-width: 80%; height: auto;" />
 
 #### 代码（一把梭）
 ```python
@@ -2275,7 +2277,7 @@ print(cipher.decrypt_and_verify(ciphertext, tag))
 Alice 知道直接发送同一条消息不太安全，于是她为其中一份消息乘上了一个随机掩码。她认为，只要掩码足够大，原消息就不会泄露。 加油，其实就是一道签到题！！！
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/%E7%AD%BE%E4%B8%AA%E5%88%B0.zip" download>
+<a href="%E7%AD%BE%E4%B8%AA%E5%88%B0.zip" download>
     文件
 </a>
 
@@ -2288,7 +2290,7 @@ PCTF{aDypQ7XuDNoGYH4p1tGU7lBuS0Ju}
 怎么敢的啊（）复用了三次（）你要随机干啥啊（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/60.png" alt="" style="max-width: 80%; height: auto;">
+<img src="60.png" alt="" style="max-width: 80%; height: auto;" />
 
 c2跟c3相当于是
 
@@ -2328,14 +2330,14 @@ print(m.to_bytes((m.bit_length() + 7) // 8, "big"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/61.png" alt="" style="max-width: 80%; height: auto;">
+<img src="61.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 07 百景图
 #### 题目
 百景图 残页两千零四十八枚，幅不盈寸；有原迹，有后人添笔，添笔处与原画只差毫厘。 题签已佚，旧册尚在人间。认祖归宗、物归原序，添的那几笔自会说出答案。
 
 
-<a href="/Download/WpCTF/Comp/P26/Cr/attachments%28hundred%29.zip" download>
+<a href="attachments%28hundred%29.zip" download>
     文件
 </a>
 
@@ -2374,7 +2376,7 @@ Image.fromarray(pixels).save(base / "first.png")
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/62.png" alt="" style="max-width: 80%; height: auto;">（芝士结果）
+<img src="62.png" alt="" style="max-width: 80%; height: auto;" />（芝士结果）
 
 那么接下来就是遍历读取image，尝试跟CIFAR-100里面这些图片匹配
 
@@ -2469,17 +2471,17 @@ for i, path in enumerate(i_folder.glob("*.png")):
 然后把r、g、b三个print出来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/63.png" alt="" style="max-width: 80%; height: auto;">
+<img src="63.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到基本都改了r，g也改了，b完全没动
 
 那细看一下到底是谁改了g，此时r什么状况
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/64.png" alt="" style="max-width: 80%; height: auto;">
+<img src="64.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/65.png" alt="" style="max-width: 80%; height: auto;">
+<img src="65.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说G改的两处，R都没动
 
@@ -2499,7 +2501,7 @@ for i, path in enumerate(i_folder.glob("*.png")):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Cr/66.png" alt="" style="max-width: 80%; height: auto;">
+<img src="66.png" alt="" style="max-width: 80%; height: auto;" />
 
 #### 代码（一把梭）
 ```python

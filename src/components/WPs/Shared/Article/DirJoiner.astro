@@ -1,0 +1,64 @@
+---
+import { parse } from "node-html-parser";
+
+export interface Props
+{
+    imageDir: string;
+    downloadDir?: string;
+}
+
+const { imageDir, downloadDir } = Astro.props;
+
+const html = await Astro.slots.render("default");
+const root = parse(html);
+
+
+function resolveResourcePath(directory: string, source: string): string
+{
+    if (!source || /^(?:[a-z][a-z\d+.-]*:|\/|#|\?)/i.test(source))
+    {
+        return source;
+    }
+
+    const base = directory.replace(/\/+$/, "");
+    const relative = source.replace(/^(?:\.\/)+/, "");
+
+    return `${base}/${relative}`;
+}
+
+
+for (const image of root.querySelectorAll("img[src]"))
+{
+    const source = image.getAttribute("src");
+
+    if (source !== undefined)
+    {
+        image.setAttribute(
+            "src",
+            resolveResourcePath(imageDir, source),
+        );
+    }
+}
+
+if (downloadDir)
+{
+    for (const link of root.querySelectorAll("a[download][href]"))
+    {
+        const source = link.getAttribute("href");
+
+        if (source !== undefined)
+        {
+            link.setAttribute(
+                "href",
+                resolveResourcePath(downloadDir, source),
+            );
+        }
+    }
+}
+
+const content = root.toString();
+---
+
+
+
+<Fragment set:html={content} />

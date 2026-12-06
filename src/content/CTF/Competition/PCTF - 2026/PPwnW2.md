@@ -20,31 +20,33 @@ tags:
 - seed-recovery
 - pwntools
 - gdb
+imageDir: /Picture/WpCTF/Comp/P26W2/Pwn
+downloadDir: /Download/WpCTF/Comp/P26/Pwn
 ---
 ### 01 Bird Post Office
 #### 题目
 这是你在小鸟邮局工作的第一天，好像要送两封信呢，你能送到吗？ “吡....吡...新人先生，不要擅自改信的内容呀！”
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/bird_post_office.zip" download>
+<a href="bird_post_office.zip" download>
     文件
 </a>
 
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 无PIE保护
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 有后门，并且还有函数调用后门，这里判断ptr是否是正常的发送，或者是否是win，如果是后门也能执行
 
@@ -55,7 +57,7 @@ tags:
 b *0x401591
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 letter跟ptr相差了128，因此中间填充128个字符即可覆盖掉ptr[2]
 
@@ -85,14 +87,14 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 Blind_Pie
 #### 题目
 报上名字、存好资料、说声再见——一个毫无破绽的用户登记服务。除了档案室深处那间没人知道门牌号的调试室，和一张被烧掉6个字节的地址条。
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/Blind_Pie" download>
+<a href="Blind_Pie" download>
     文件
 </a>
 
@@ -101,32 +103,32 @@ PCTF{0b9a8ec4-4e25-4d2d-a0d4-711d087d5b1f}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 PIE保护开了，但是栈没开
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里把a1写入了41个字符
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后这里继续往a1写入内容，决定写入多少的是（a1 + 180）也就是上一个函数复制的最后一个字符
 
 因此只要把a1 + 180这个字符拉的非常大就能复制进去一堆东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里写入的都是v1，也就是rbp - 0xC0的位置，距离rbp + 8相差200
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 有后门函数，但是由于存在PIE，基地址是随机的，因此不能全部覆盖，这里采用覆盖最低两位的方式
 
@@ -170,24 +172,24 @@ p.interactive()
 xhh说普通的栈溢出太简单了，他决定让这题不太普通。额....话说，不往栈上的局部变量写值这怎么覆盖栈上的返回地址呢，难道说另有出路？？？
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/Ret2xhh400.zip" download>
+<a href="Ret2xhh400.zip" download>
     文件
 </a>
 
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 全开了说是
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里有个格式化输出，而决定输出啥的是一个变量
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到，fmt就在name后面，能输入0x18也就是24位，而name仅仅16位，因此覆写溢出了，可以覆盖fmt的开头
 
@@ -230,15 +232,15 @@ for i in range(50):
 会得到一堆输出，目前只能推测libc的这个残留出口，应该是0x7啥开头的，并且还知道，基址应该是4096也就是0x1000的倍数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 比方说7就是一个值得注意的项，
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说firefly相对于头的偏移是0x4060
 
@@ -247,14 +249,14 @@ for i in range(50):
 同理
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 最终会比对到29，假设29是的话，那么就是说基址跟29这里差了0x29d90
 
 既已知我们的目的是泄露libc的某个地址，那就去libc中去看
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸这里刚好call了一个三个参数的函数（edi、rsi、rdx），合理推测很可能就是这里call了main，然后call把返回的地址也就是call后面的一个命令的地址，也就是0x29d90，压入栈
 
@@ -273,19 +275,19 @@ print(hex(base))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 确实拿到了一份0x1000的整数倍地址
 
 然后就需要考虑如何找后门了，由于最终调用的是ptr
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到，这里加载了rax + 0xC0的位置的8字节存入rax作为函数加载
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 而很巧的是read刚好可以把这8字节覆盖掉
 
@@ -298,12 +300,12 @@ print(hex(base))
 因此需要找一个one_gadget，也就是说，执行完能直接获取权限的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 
 直接用one_gadget查
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 最终利用这个，因为前面r13刚好被清空（0x5552EE那一行）（反正这里也没几个，实在不行一个一个试就行了）
 
@@ -344,39 +346,39 @@ p.interactive()
 神秘的沙箱，好像能封禁些东西呢，你怎么办呢？好像拿shell也只是为了flag？那能不能一步到位直接...？
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/Sandbox.rar" download>
+<a href="Sandbox.rar" download>
     文件
 </a>
 
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 保护无栈跟PIE
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 main里面有俩函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 一个给了0x800的区域可以写入数据，最终写道了0x404040的位置
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 一个给了16字节的栈溢出空间
 
 然后看看沙箱到底给了啥
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 第一个38指PR_SET_NO_NEW_PRIVS，也就是说不允许进程通过任何方式获得新权限
 
@@ -403,12 +405,12 @@ struct sock_fprog
 上面LOWORD(v7) = 9，说明9条
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 v7是开头，也就是说后面应该都是结构体中的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 而且后续结构很工整，其中每一组第一个就对应的是啥命令
 
@@ -423,22 +425,22 @@ open openat read write exit exit_group
 首先是，需要能把参数弹入rdi、rsi、rdx这三个寄存器中去
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 找到了rdi跟rsi的寄存器操作，但是没有rdx，那想办法找能间接操作rdx的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 很好，看起来rdx操作不了了，去libc上看看
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 本次采用这个
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里有个leave指令可以直接利用，目的是返回这俩函数执行之前
 
@@ -502,7 +504,7 @@ p.interactive()
 这里bss采用0x404800而非0x404040，这是因为，push是往低地址增长的，因此如果bss给的是0x404040的话，就会往低地址覆盖而非高地址覆盖，而沙盒分配给我们的内存是从0x404040开始往下的0x800字节，即0x404040 到 0x404840
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 确实泄露出来了
 
@@ -515,7 +517,7 @@ print(hex(base))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 确实能泄露出来base
 
@@ -577,7 +579,7 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 #### 完整代码
 ```python
@@ -688,7 +690,7 @@ p.interactive()
 老实赚钱，很枯燥吧？ 不如来玩刮刮乐吧 哪有小孩天天哭，哪有土块天天输！
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/guaguale.zip" download>
+<a href="guaguale.zip" download>
     文件
 </a>
 
@@ -699,24 +701,24 @@ PCTF{1da7b8c5-1cac-405c-a260-c4b78134bbbe}
 天台.jpg（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 srand里面设置了种子，为当前时间，按秒计算，那就可以预测伪随机数了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 在选项5（就是看别人赚钱那里），也会消耗rand
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 以选项4为例，只要随机数模100后，小于预设值，就能拿奖
 
 那也就是说，
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 假设预测出来的值是对应区间的，（比方说是23，就选2），就去选对应区间即可
 
@@ -808,7 +810,7 @@ for _ in range(10):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 对的，那么开始，我的回合，抽卡！
 
@@ -844,5 +846,5 @@ for r in rands[idx:]:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Pwn/46.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" />
 

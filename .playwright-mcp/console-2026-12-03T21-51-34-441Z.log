@@ -1,0 +1,5 @@
+[  742356ms] [ERROR] WebSocket connection to 'ws://localhost:4321/?token=_7jErbNaFI33' failed: Page entered Back-Forward Cache. @ http://localhost:4321/:1
+[ 1374411ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:4321/@vite/client:1765
+[ 1374763ms] [ERROR] Could not establish connection. Receiving end does not exist. at chrome-extension://nmhdhpibnnopknkmonacoephklnflpho/zotero.js:286 @ chrome-extension://nmhdhpibnnopknkmonacoephklnflpho/zotero.js:304
+[ 1374813ms] Object
+[ 5879382ms] [ERROR] WebSocket connection to 'ws://localhost:4321/?token=_7jErbNaFI33' failed: Page entered Back-Forward Cache. @ http://localhost:4321/:1

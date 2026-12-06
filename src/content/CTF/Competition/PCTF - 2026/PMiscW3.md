@@ -27,13 +27,15 @@ tags:
 - aes-gcm
 - aes-cbc
 - ransomware-recovery
+imageDir: /Picture/WpCTF/Comp/P26W3/Mi
+downloadDir: /Download/WpCTF/Comp/P26/Mi
 ---
 ### 01 ljn的命名牌
 #### 题目
 ljn玩mc翻宝箱时，翻到一个命名牌，他赶紧给村民命名grumm，村民立马颠倒过来了。ljn转念一想，这样命名了一个png文件，并做了一些小戏法，一切都upsidedown了
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/grumm.grumm" download>
+<a href="grumm.grumm" download>
     文件
 </a>
 
@@ -42,7 +44,7 @@ PCTF{f337_70_h3@d}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 png文件，后面紧跟着就是DNEI，也就是图片结尾的IEND完全反转了
 
@@ -63,26 +65,26 @@ fixed = SIG + raw[8:][::-1]
 重新看hex
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 会发现应该立刻接在后面的IHDR中间夹杂了一段不该出现的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 多了这么一行
 
 删掉
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 ljn的密信
 #### 题目
 借用ljn的能力，看看ljn想告诉你什么吧。
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/ljn%E7%9A%84%E5%AF%86%E4%BF%A1.zip" download>
+<a href="ljn%E7%9A%84%E5%AF%86%E4%BF%A1.zip" download>
     文件
 </a>
 
@@ -95,7 +97,7 @@ mikudayo!（）
 打开txt就会发现一堆不可见字符
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from pathlib import Path
@@ -106,7 +108,7 @@ print(repr((base / "silent_eye_full.txt").read_text(encoding="utf-8")))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 确实是一堆啊
 
@@ -122,7 +124,7 @@ for ch, count in Counter(hidden).items():
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后看看每一段都有谁
 
@@ -133,7 +135,7 @@ for i, paragraph in enumerate(text.split("\n\n"), 1):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说，'U+200C', 'U+200D', 'U+FEFF', 'U+202C'，这些只在第一段出现
 
@@ -179,7 +181,7 @@ for cands_v in permutations("0123"):
 一开始是尝试直接解转化成bytes，发现解不出来东西（），遂决定每8个字节放一起
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 欸0132解出来一个LZ77
 
@@ -207,7 +209,7 @@ print((num4.to_bytes( (num4.bit_length() + 7 ) // 8, "big" )).decode("utf-16-be"
 能通过utf-16-be提取出来文字（这难道是一个个试出来的吗（））
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 大概是在说上面那6个字符，有两个替换了剩下4个中最多出现两连的两个的两连
 
@@ -233,7 +235,7 @@ print(para2)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 既然两连已经被替换了，那也就意味着两连不会再出现，C跟D的两连都有出现，也就意味着替换的不是C跟D
 
@@ -258,7 +260,7 @@ for target in (s1, s2):
 因此这里跳过前两个符号
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到3210这一行，开头有pw，形似lz77的格式，前面也提醒过，这里面有lz77（第一段的解压）
 
@@ -276,14 +278,14 @@ sukisukidaisuki
 解压压缩包，得到一个术曲，挂到SilentEye里面去
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 03 lx的勇者历险记
 #### 题目
 lx的勇者历险记
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/%E5%8B%87%E8%80%85%E5%8E%86%E9%99%A9%E8%AE%B0.zip" download>
+<a href="%E5%8B%87%E8%80%85%E5%8E%86%E9%99%A9%E8%AE%B0.zip" download>
     文件
 </a>
 
@@ -293,7 +295,7 @@ PCTF{Y0u_7ruly_D1d_I7_Br@ve_Per50n}
 #### 过程
 ##### 新手村
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 大量零宽字符
 
@@ -315,7 +317,7 @@ for i, paragraph in enumerate(text.split("\n\n"), 1):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 第一段尝试4进制，第三段尝试2进制
 
@@ -352,15 +354,15 @@ print(bytes3.decode("utf-8"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 那去看看音频
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 U0hSMU1QX01JQU9NSUFPTU1BTw==
 
@@ -368,7 +370,7 @@ SHR1MP_MIAOMIAOMMAO
 
 ##### 勇者之剑
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 打包大小 - 总大小为12，也就是说，加密方式ZipCrypto；存储方式是Store
 
@@ -381,17 +383,17 @@ SHR1MP_MIAOMIAOMMAO
 那么已知明文攻击，启动！
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 解得图片
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 高度不正确，那去看看完整的图片
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到残片1
 
@@ -401,12 +403,12 @@ PCTF{Y0u_
 根据文本，要音频隐写提取，前面提取出来一个密码，能直接解出来
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到一张芙莉莲
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 
 看RGB，得到残片2
 
@@ -416,15 +418,15 @@ PCTF{Y0u_
 第三段是个docx
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后我就把整段复制进去，一点一点删，直到hope的时候解出来了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 残片3：
 
@@ -438,7 +440,7 @@ _I7_Br@v
 然后反复试错吧
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 残片4：
 
@@ -513,36 +515,36 @@ PCTF{59aca190-78d7-4721-8668-fc651749e148}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 如题，挖钻石
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到一本书
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 那么通过mcrcon即可获取控制台权限
 
 mcrcon -H challenge2.pctf.top -P 25580 -p old_ops_2026
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 对了补充一下
 
@@ -575,23 +577,23 @@ PCTF{7672cc48-fbba-4e74-9f1d-96c0b0ab702c}
 里面有一本书
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 [https://ljnljn.lanzouu.com/iXm1a4gf2vod](https://ljnljn.lanzouu.com/iXm1a4gf2vod)
 
 得到一个流量包
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 每个包都一个样，data不同，全部的字节是：
 
@@ -602,7 +604,7 @@ PCTF{7672cc48-fbba-4e74-9f1d-96c0b0ab702c}
 尝试翻译一下会发现一些字
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 有一些东西十分规律，比方说这个old_player。。。的东西
 
@@ -615,12 +617,12 @@ PCTF{7672cc48-fbba-4e74-9f1d-96c0b0ab702c}
 可以尝试翻译成utf-8
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 那就知道这里应该是玩家间对话了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 后面这里也很有规律，都是22 12 c0 82开头然后一串东西
 
@@ -631,7 +633,7 @@ c0 82 c0 00 00 00 00 00 40 50 00 00 00 00 00 00 40 83 58 00 00 00 00 00 00 00 00
 比方说这一段，意思就是
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 import struct
@@ -643,10 +645,10 @@ print(struct.unpack(">dddff?", data))
 而后
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/46.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/47.png" alt="" style="max-width: 80%; height: auto;">
+<img src="47.png" alt="" style="max-width: 80%; height: auto;" />
 
 一直到-561截止
 
@@ -655,10 +657,10 @@ print(struct.unpack(">dddff?", data))
 然后是12段
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/48.png" alt="" style="max-width: 80%; height: auto;">
+<img src="48.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/49.png" alt="" style="max-width: 80%; height: auto;">
+<img src="49.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 data = bytes.fromhex("00 00 00 00 65 53 f1 00")
@@ -670,12 +672,12 @@ print(struct.unpack(">q", data)[0])
 而后
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/50.png" alt="" style="max-width: 80%; height: auto;">
+<img src="50.png" alt="" style="max-width: 80%; height: auto;" />
 
 49 20 ff ff ff，8段
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/51.png" alt="" style="max-width: 80%; height: auto;">
+<img src="51.png" alt="" style="max-width: 80%; height: auto;" />
 
 应该是区块坐标，从(-38, 30)到(-31, 30)
 
@@ -687,7 +689,7 @@ print(struct.unpack(">ii", data))
 然后就是提示
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/52.png" alt="" style="max-width: 80%; height: auto;">
+<img src="52.png" alt="" style="max-width: 80%; height: auto;" />
 
 提示的16进制分别是
 
@@ -698,7 +700,7 @@ print(struct.unpack(">ii", data))
 最后还有3个整数1700000100、1700000101、1700000102
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/53.png" alt="" style="max-width: 80%; height: auto;">
+<img src="53.png" alt="" style="max-width: 80%; height: auto;" />
 
 那尝试处理一下提示
 
@@ -714,7 +716,7 @@ for i in range(256):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/54.png" alt="" style="max-width: 80%; height: auto;">
+<img src="54.png" alt="" style="max-width: 80%; height: auto;" />
 
 发现跟某些值异或完有点像base64
 
@@ -735,14 +737,14 @@ for i in range(256):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/55.png" alt="" style="max-width: 80%; height: auto;">
+<img src="55.png" alt="" style="max-width: 80%; height: auto;" />
 
 发现90解成功了
 
 PCAP-4F91
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/56.png" alt="" style="max-width: 80%; height: auto;">
+<img src="56.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 06 狐狸留下的痕迹5
 #### 题目（动态）
@@ -765,14 +767,14 @@ F:\Windows\System32\winevt\Logs
 去这里找System日志
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/57.png" alt="" style="max-width: 80%; height: auto;">
+<img src="57.png" alt="" style="max-width: 80%; height: auto;" />
 
 由于是新服务，在安装新服务时会注册7045事件
 
 由于是临时目录，那找tmp文件夹就行了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/58.png" alt="" style="max-width: 80%; height: auto;">
+<img src="58.png" alt="" style="max-width: 80%; height: auto;" />
 
 GameUpdateSvc
 
@@ -783,13 +785,13 @@ C:\Windows\System32\cmd.exe /c "start C:\Users\FOXDOG\AppData\Local\Temp\7z.exe"
 
 ##### E3 在 System.evtx 里找到安装 E1 服务的那条事件，它的 EventRecordID（记录号）是多少？
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/59.png" alt="" style="max-width: 80%; height: auto;">
+<img src="59.png" alt="" style="max-width: 80%; height: auto;" />
 
 607
 
 ##### E4 这条安装事件写着服务用哪个账户运行，ServiceAccount 字段是什么？
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/60.png" alt="" style="max-width: 80%; height: auto;">
+<img src="60.png" alt="" style="max-width: 80%; height: auto;" />
 
 看AccountName
 
@@ -797,7 +799,7 @@ LocalSystem
 
 ##### E5 服务安装之后，System.evtx 中有一条 1074 事件记录了本机发起重启。查看这条事件中“发起重启的进程”，提交该进程的完整路径。事件里路径末尾括号中的计算机名不用填写。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/61.png" alt="" style="max-width: 80%; height: auto;">
+<img src="61.png" alt="" style="max-width: 80%; height: auto;" />
 
 1074一共就俩，看看就知道是哪个了
 
@@ -805,7 +807,7 @@ C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\St
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/62.png" alt="" style="max-width: 80%; height: auto;">
+<img src="62.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 07 狐狸留下的痕迹6
 #### 题目（动态）
@@ -828,7 +830,7 @@ ip.src == 192.168.133.1 && tcp.srcport == 11456 && tcp.len > 0
 直接追踪流，显示为hex，这样就能直接重组了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/63.png" alt="" style="max-width: 80%; height: auto;">
+<img src="63.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 key = 0xd4 ^ ord("M")
@@ -837,7 +839,7 @@ print(f"{key:02x}")
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/64.png" alt="" style="max-width: 80%; height: auto;">
+<img src="64.png" alt="" style="max-width: 80%; height: auto;" />
 
 可执行文件开头必然是MZ，那异或一下就出来了
 
@@ -851,7 +853,7 @@ print(f"{key:02x}")
 
 ##### F02 用 F1 的异或值还原完整客户端 PE，提交其 SHA-256。计算对象是解码后的完整文件，不是某个 TCP 包，也不包含客户端发送的握手数据。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/65.png" alt="" style="max-width: 80%; height: auto;">
+<img src="65.png" alt="" style="max-width: 80%; height: auto;" />
 
 方向11456 -> 62231（看一下就知道是哪个方向了吧（）一个就40kb（））
 
@@ -869,12 +871,12 @@ exe = bytes(r ^ 0x99 for r in raw)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/66.png" alt="" style="max-width: 80%; height: auto;">
+<img src="66.png" alt="" style="max-width: 80%; height: auto;" />
 
 检查一下对了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/67.png" alt="" style="max-width: 80%; height: auto;">
+<img src="67.png" alt="" style="max-width: 80%; height: auto;" />
 
 ##### F03 上述控制连接先下发大块数据，随后持续传送加密短帧。结合 F1、F2 的结果，查找公开的同类协议分析，推测它最可能使用哪种控制框架；再参考该框架的配置格式，找出用于派生控制帧密钥的固定字符串。这个字符串是什么？提交原文，保留大小写。
 总之我也不知道怎么搜（）
@@ -886,7 +888,7 @@ exe = bytes(r ^ 0x99 for r in raw)
 这里写了，VShell会把密钥直接放在配置前面，是AES加密，密钥长度16，后面直接跟密文
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/68.png" alt="" style="max-width: 80%; height: auto;">
+<img src="68.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里示例的开头是{"server"，不妨假设我们这里解出来的也是
 
@@ -917,7 +919,7 @@ else:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/69.png" alt="" style="max-width: 80%; height: auto;">
+<img src="69.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from pathlib import Path
@@ -941,7 +943,7 @@ if plain.startswith(b'{"server"'):
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/70.png" alt="" style="max-width: 80%; height: auto;">
+<img src="70.png" alt="" style="max-width: 80%; height: auto;" />
 
 foxdog_s3cr3t_k3y_w000
 
@@ -961,7 +963,7 @@ tcp.stream > 5 && ip.src == 192.168.133.129 && ip.dst == 192.168.133.1 && tcp.ds
 流6
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/71.png" alt="" style="max-width: 80%; height: auto;">
+<img src="71.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from pathlib import Path
@@ -991,7 +993,7 @@ while p + 4 <= len(raw):
 前4位标定长度，然后帧的前12位是iv，后16位是tag，中间是正文
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/72.png" alt="" style="max-width: 80%; height: auto;">
+<img src="72.png" alt="" style="max-width: 80%; height: auto;" />
 
 SGWebRender.exe
 
@@ -1007,19 +1009,19 @@ SGWebRender.exe
 那就看7呗
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/73.png" alt="" style="max-width: 80%; height: auto;">
+<img src="73.png" alt="" style="max-width: 80%; height: auto;" />
 
 没东西，8
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/74.png" alt="" style="max-width: 80%; height: auto;">
+<img src="74.png" alt="" style="max-width: 80%; height: auto;" />
 
 日志
 
 9、10没有
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/75.png" alt="" style="max-width: 80%; height: auto;">
+<img src="75.png" alt="" style="max-width: 80%; height: auto;" />
 
 7z.exe
 
@@ -1027,7 +1029,7 @@ SGWebRender.exe
 最后一份是流15
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/76.png" alt="" style="max-width: 80%; height: auto;">
+<img src="76.png" alt="" style="max-width: 80%; height: auto;" />
 
 NT AUTHORITY\SYSTEM
 
@@ -1037,7 +1039,7 @@ NT AUTHORITY\SYSTEM
 那就继续看看（毕竟肯定在5后面）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/77.png" alt="" style="max-width: 80%; height: auto;">
+<img src="77.png" alt="" style="max-width: 80%; height: auto;" />
 
 位于流13
 
@@ -1049,7 +1051,7 @@ PSSecurityException
 在同一帧找服务端往客户端发的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/78.png" alt="" style="max-width: 80%; height: auto;">
+<img src="78.png" alt="" style="max-width: 80%; height: auto;" />
 
 就这一坨东西
 
@@ -1067,7 +1069,7 @@ print(sha256(scr).hexdigest())
 不能扔给srk，不然乱码会被重新编译
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/79.png" alt="" style="max-width: 80%; height: auto;">
+<img src="79.png" alt="" style="max-width: 80%; height: auto;" />
 
 f4db87d196f744fd6b95258bb587204d7ed928183f2266e808728d539b8f87b1
 
@@ -1079,7 +1081,7 @@ f4db87d196f744fd6b95258bb587204d7ed928183f2266e808728d539b8f87b1
 
 ##### F09 静态阅读 F8 还原的脚本，按其密钥派生逻辑计算实际用于加密文件的 AES 密钥。将密钥的原始字节写成连续的 64 位小写十六进制。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/80.png" alt="" style="max-width: 80%; height: auto;">
+<img src="80.png" alt="" style="max-width: 80%; height: auto;" />
 
 如图
 
@@ -1097,7 +1099,7 @@ c7a5dd86e5d9875b8ede5773a0e79fed2295935cc4bc8180d4b5bc1b9de96da5
 
 ##### F10 从受害用户桌面提取一份被加密的 Excel 报表副本。根据 F8 脚本确认文件布局，提取副本中的 IV，按字节顺序提交连续的 32 位小写十六进制。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/81.png" alt="" style="max-width: 80%; height: auto;">
+<img src="81.png" alt="" style="max-width: 80%; height: auto;" />
 
 如图
 
@@ -1148,11 +1150,11 @@ print(sha256(xlsx).hexdigest())
 
 ##### F12 恢复出的工作簿里留有一段给调查者的留言。读取第一个工作表 A8 单元格中的六位数字，完成最后的交付核验。可使用表格软件或静态解析工作簿内容。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/82.png" alt="" style="max-width: 80%; height: auto;">
+<img src="82.png" alt="" style="max-width: 80%; height: auto;" />
 
 你牛大了，那我这么辛辛苦苦找了半天找了啥我请问你（恼）
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Mi/83.png" alt="" style="max-width: 80%; height: auto;">
+<img src="83.png" alt="" style="max-width: 80%; height: auto;" />
 

@@ -20,13 +20,15 @@ tags:
 - Reverse Engineering
 - Game Logic
 - x86-64
+imageDir: /Picture/WpCTF/Comp/P26W1/Pwn
+downloadDir: /Download/WpCTF/Comp/P26/Pwn
 ---
 ### 01 Hello_Frieren
 #### 题目（容器）
 菲伦：“芙莉莲大人，这是我设计的打招呼魔法，你一定会感兴趣的！名字不能太长，特殊情况我也处理好了，绝对万无一失” 芙莉莲：“……是嘛。”
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/Hello_Frieren" download>
+<a href="Hello_Frieren" download>
     文件
 </a>
 
@@ -35,29 +37,29 @@ PCTF{907d8347-349d-4e01-9050-f94d7e9c6868}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里找到了返回 /bin/sh 的，位于0x402049的位置
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 查找引用，后门是位于0x4011F6的函数
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 非常明显的栈溢出问题，只分配了40长度，但是读取了256长度
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 先压栈rbp，rsp指针给rbp，然后把rsp地址 - 48开辟存储空间
 
 前面也能看到，buf的地址就是rsp，或者说就是rbp - 0x30，也就是说，如果输入48+8（rbp本来的值）的话，再输入8位就能把后续的返回地址覆盖掉，让地址跳到0x4011F6的位置
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 但是呢，有长度检查，当长度过长会直接终止
 
@@ -85,14 +87,14 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 Know_Libc
 #### 题目（容器）
 菲伦：老师，这个魔法里没有 system，也没'/bin/sh'，怎么才能拿到 shell 呢？ 芙莉莲：或许你可以去问 libc 借
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/Know_Libc.zip" download>
+<a href="Know_Libc.zip" download>
     文件
 </a>
 
@@ -101,12 +103,12 @@ PCTF{5b5bcc25-df6d-44a5-bda5-58eef9806180}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 无栈保护
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 只有read，还是栈溢出
 
@@ -171,7 +173,7 @@ print(hex(leak))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 确实能接收到，不过这个地址是动态变的，不能抄
 
@@ -199,7 +201,7 @@ p.interactive()
 由于回到main了，再次接收一下前面的字符串，然后把第二个payload发出去
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 然后就会发现崩了，需要栈对齐一下
 
@@ -226,7 +228,7 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/11.png" alt="" style="max-width: 80%; height: auto;">
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" />
 
 打通了
 
@@ -235,7 +237,7 @@ p.interactive()
 芙莉莲：“菲伦， 这是我送你的礼物，一块可以自由施展魔法的练习场。来， 把你的 shellcode 咒语写进去看看”
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/spell" download>
+<a href="spell" download>
     文件
 </a>
 
@@ -244,12 +246,12 @@ PCTF{7a9df910-e5c3-4636-8fb5-df7d50ab64cc}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/12.png" alt="" style="max-width: 80%; height: auto;">
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" />
 
 啥保护都没开，没有栈保护，基址不变，栈可执行
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/13.png" alt="" style="max-width: 80%; height: auto;">
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" />
 
 啊我算是理解为啥叫gift了，白给来的，什么叫把我输进去的东西直接call了，我还在想没有溢出咋做（）
 
@@ -270,14 +272,14 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/14.png" alt="" style="max-width: 80%; height: auto;">
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 04 test_your_nc
 #### 题目（容器）
 什么是nc呀？pwntools又是什么？
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/pwn-test_your_nc.zip" download>
+<a href="pwn-test_your_nc.zip" download>
     文件
 </a>
 
@@ -286,21 +288,21 @@ PCTF{12991d5a-8d4e-4c2c-b229-14093fd4610e}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/15.png" alt="" style="max-width: 80%; height: auto;">
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" />
 
 不怎么像pwn反而像reverse（）
 
 这玩意会随机俩大数让你算，进制也是随机的，还要符合对应的进制，运算规则也是随机的四则运算，算出来就给flag
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 进制范围是0 - 36，超过的就用字母表示
 
 那需要做的就是正则匹配返回的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到输出的东西就长这样，那么尝试正则匹配返回
 
@@ -380,42 +382,42 @@ p.interactive()
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 05 我也要成为旮旯给木糕手！
 #### 题目（容器）
 旮旯给木喵
 
 
-<a href="/Download/WpCTF/Comp/P26/Pwn/pwn-galgame_master.zip" download>
+<a href="pwn-galgame_master.zip" download>
     文件
 </a>
 
 #### 答案
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 一共5种选项
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 唯一一处输入是在此处
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/21.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说当好感度大于0x3E7的时候，选择选项5就能得到flag
 
 虽然题目边上写着5、5、3
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 但实际上每个都能执行8次
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W1/Pwn/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 

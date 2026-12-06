@@ -4,65 +4,114 @@ import { Common as C } from "@/utils/Common/Common";
 
 
 
-<div class="switcher-beam" id="beam">
-    <svg viewBox={`0 0 ${100 * C.WP_CAT_BEAM_SVG_SCALE_P} ${100 * C.WP_CAT_BEAM_SVG_SCALE_P}`} xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <defs>
-            <filter id="beam-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation={0.4 * C.WP_CAT_BEAM_SVG_SCALE_P} result="b1" />
-                <feGaussianBlur stdDeviation={1.2 * C.WP_CAT_BEAM_SVG_SCALE_P} result="b2" />
-                <feMerge>
-                    <feMergeNode in="b2" />
-                    <feMergeNode in="b1" />
-                    <feMergeNode in="SourceGraphic" />
-                </feMerge>
-            </filter>
+<div class="beam-window">
+    <div class="beam-mask-window" aria-hidden="true">
+        <svg
+            class="beam-mask-mobile"
+            viewBox="0 0 100 12"
+            preserveAspectRatio="none"
+        >
+            <path
+                d="M 0 5 H 47 L 50 8 L 53 5 H 100 V -100 H 0 Z"
+                fill="var(--site-bg)"
+            />
+        </svg>
+    </div>
 
-            <linearGradient id="beam-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7acfff" stop-opacity="0" />
-                <stop offset="12%" stop-color="#a0e0ff" stop-opacity="1" />
-                <stop offset="50%" stop-color="#c0f0ff" stop-opacity="1" />
-                <stop offset="88%" stop-color="#a0e0ff" stop-opacity="1" />
-                <stop offset="100%" stop-color="#7acfff" stop-opacity="0" />
-            </linearGradient>
-        </defs>
+    <div class="switcher-beam" id="beam">
+        <svg
+            class="beam-desktop"
+            viewBox={`0 0 ${100 * C.WP_CAT_BEAM_SVG_SCALE_P} ${100 * C.WP_CAT_BEAM_SVG_SCALE_P}`} 
+            xmlns="http://www.w3.org/2000/svg" 
+            preserveAspectRatio="none"
+        >
+            <defs>
+                <filter id="beam-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation={0.4 * C.WP_CAT_BEAM_SVG_SCALE_P} result="b1" />
+                    <feGaussianBlur stdDeviation={1.2 * C.WP_CAT_BEAM_SVG_SCALE_P} result="b2" />
+                    <feMerge>
+                        <feMergeNode in="b2" />
+                        <feMergeNode in="b1" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
 
-        <polygon
-            id="beam-mask"
-            fill="var(--site-bg)"
-            points={`${C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P},0 ${500 * C.WP_CAT_BEAM_SVG_SCALE_P},0 ${500 * C.WP_CAT_BEAM_SVG_SCALE_P},${100 * C.WP_CAT_BEAM_SVG_SCALE_P} ${C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P},${100 * C.WP_CAT_BEAM_SVG_SCALE_P}`}
-            style="opacity: 0;"
-        />
+                <linearGradient id="beam-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7acfff" stop-opacity="0" />
+                    <stop offset="12%" stop-color="#a0e0ff" stop-opacity="1" />
+                    <stop offset="50%" stop-color="#c0f0ff" stop-opacity="1" />
+                    <stop offset="88%" stop-color="#a0e0ff" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#7acfff" stop-opacity="0" />
+                </linearGradient>
+            </defs>
 
-        <line
-            x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y1="0"
-            x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
-            stroke="var(--site-bg)"
-            stroke-width={15 * C.WP_CAT_BEAM_SVG_SCALE_P}
-            style="filter: blur(15vw);"
-        />
+            <polygon
+                id="beam-mask"
+                fill="var(--site-bg)"
+                points={`${C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P},0 ${500 * C.WP_CAT_BEAM_SVG_SCALE_P},0 ${500 * C.WP_CAT_BEAM_SVG_SCALE_P},${100 * C.WP_CAT_BEAM_SVG_SCALE_P} ${C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P},${100 * C.WP_CAT_BEAM_SVG_SCALE_P}`}
+                style="opacity: 0;"
+            />
 
-        <line
-            x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y1="0"
-            x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
-            stroke="url(#beam-gradient)"
-            stroke-width={0.5 * C.WP_CAT_BEAM_SVG_SCALE_P}
-            filter="url(#beam-glow)"
-        />
+            <line
+                x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y1="0"
+                x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
+                stroke="var(--site-bg)"
+                stroke-width={15 * C.WP_CAT_BEAM_SVG_SCALE_P}
+                style="filter: blur(15vw);"
+            />
 
-        <line
-            class="beam-hitarea"
-            x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y1="0"
-            x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
-            y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
-            stroke="transparent"
-            stroke-width={5 * C.WP_CAT_BEAM_SVG_SCALE_P}
-        />
-    </svg>
+            <line
+                x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y1="0"
+                x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
+                stroke="url(#beam-gradient)"
+                stroke-width={0.5 * C.WP_CAT_BEAM_SVG_SCALE_P}
+                filter="url(#beam-glow)"
+            />
+
+            <line
+                class="beam-hitarea"
+                x1={C.WP_CAT_BEAM_TOP_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y1="0"
+                x2={C.WP_CAT_BEAM_BOTTOM_X_P * C.WP_CAT_BEAM_SVG_SCALE_P}
+                y2={100 * C.WP_CAT_BEAM_SVG_SCALE_P}
+                stroke="transparent"
+                stroke-width={5 * C.WP_CAT_BEAM_SVG_SCALE_P}
+            />
+        </svg>
+
+        <svg
+            class="beam-mobile"
+            viewBox="0 0 100 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+        >
+            <defs>
+                <linearGradient
+                    id="beam-mobile-gradient"
+                    gradientUnits="userSpaceOnUse"
+                    x1="0" y1="6"
+                    x2="100" y2="6"
+                >
+                    <stop offset="0%" stop-color="var(--beam-edge)" stop-opacity="0" />
+                    <stop offset="50%" stop-color="var(--beam-center)" />
+                    <stop offset="100%" stop-color="var(--beam-edge)" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+
+            <path
+                d="M 0 5 H 47 L 50 8 L 53 5 H 100"
+                fill="none"
+                stroke="url(#beam-mobile-gradient)"
+                stroke-width="2"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+            />
+        </svg>
+    </div>
 </div>
 
 <div class="switcher-flash" id="beam-flash" />
@@ -82,7 +131,10 @@ import { Common as C } from "@/utils/Common/Common";
         const flashEl = document.getElementById("beam-flash");
         const maskEl = document.getElementById("beam-mask");
 
-        if (!beamEl || !flashEl || !maskEl) return;
+        if (!beamEl || !flashEl || !maskEl) 
+        {
+            return;
+        }
 
         const beam: HTMLElement = beamEl;
         const flash: HTMLElement = flashEl;
@@ -92,7 +144,7 @@ import { Common as C } from "@/utils/Common/Common";
 
         let counter: number = 0;
         let currentOffset: number = 0;
-        let dragStartX: number = 0;
+        // let dragStartX: number = 0;
         let isDragging: boolean = false;
         let isAutoSliding: boolean = false;
 
@@ -103,6 +155,28 @@ import { Common as C } from "@/utils/Common/Common";
         let pendingJumpIndex: number | null = null;
 
         let switchStartTime: number = 0;
+
+        const mobile = window.matchMedia("(max-width: 48rem), (max-height: 32rem) and (pointer: coarse)");
+
+        let dragStart = 0;
+        let pointerId: number | null = null;
+
+        function getDragDistance(trigger: boolean): number
+        {
+            if (mobile.matches)
+            {
+                const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+                // 下拉 4rem 触发，最多拉到 6rem。
+                return (trigger ? 6 : 20) * rem;
+            }
+
+            const end = trigger
+                ? C.WP_CAT_BEAM_TOP_X_TRIGGER_P
+                : C.WP_CAT_BEAM_TOP_X_MIN_P;
+
+            return window.innerWidth * (C.WP_CAT_BEAM_TOP_X_P - end) / 100;
+        }
 
         // 只注册一次 transitionend
         beam.addEventListener("transitionend", (e: TransitionEvent) =>
@@ -135,7 +209,18 @@ import { Common as C } from "@/utils/Common/Common";
         function applyBeam(offset: number): void
         {
             currentOffset = offset;
-            beam.style.transform = `translateX(${offset / window.innerWidth * 100}vw)`;
+
+            beam.toggleAttribute(
+                "data-ready",
+                mobile.matches && offset <= -getDragDistance(true),
+            );
+
+            // 把位移放在共同父元素上，光柱和填色都能读取。
+            beam.parentElement?.style.setProperty("--beam-y", `${-offset}px`);
+
+            beam.style.transform = mobile.matches
+                ? "translateY(var(--beam-y))"
+                : `translateX(${offset / window.innerWidth * 100}vw)`;
 
             if (Math.abs(offset) > C.WOR_EPSILON_PX)
             {
@@ -159,47 +244,63 @@ import { Common as C } from "@/utils/Common/Common";
 
         function onPointerDown(e: PointerEvent): void
         {
-            if (isAutoSliding) return;
-            if (isDragging) return;
-            if (currentOffset !== 0) return;
-            if (!isOnBeam(e.clientX, e.clientY)) return;
+            if (!e.isPrimary || e.button !== 0) return;
+            if (isAutoSliding || isDragging || currentOffset !== 0) return;
 
+            if (mobile.matches)
+            {
+                if (!(e.target instanceof Node) || !beam.contains(e.target)) return;
+
+                beam.setPointerCapture(e.pointerId);
+            }
+            else if (!isOnBeam(e.clientX, e.clientY))
+            {
+                return;
+            }
+
+            pointerId = e.pointerId;
+            dragStart = mobile.matches ? e.clientY : e.clientX;
             isDragging = true;
-            dragStartX = e.clientX;
+
             beam.classList.add("dragging");
             mask.style.opacity = "1";
         }
 
         function onPointerMove(e: PointerEvent): void
         {
-            if (!isDragging) return;
+            if (e.pointerId !== pointerId) return;
 
-            const sw = window.innerWidth;
-            const maxDrag = sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_MIN_P) / 100;
+            // 手机向下、桌面向左，都得到负数。
+            const offset = mobile.matches
+                ? dragStart - e.clientY
+                : e.clientX - dragStart;
 
-            let dx = e.clientX - dragStartX;
-            if (dx > 0) dx = 0;
-            if (dx < -maxDrag) dx = -maxDrag;
-
-            applyBeam(dx);
+            applyBeam(Math.max(-getDragDistance(false), Math.min(0, offset)));
         }
 
-        function onPointerUp(): void
+        function onPointerUp(e: PointerEvent): void
         {
-            if (!isDragging) return;
+            if (e.pointerId !== pointerId) return;
+
+            const released = e.type === "pointerup";
+
+            if (released)
+            {
+                onPointerMove(e);
+            }
+
+            pointerId = null;
             isDragging = false;
             beam.classList.remove("dragging");
 
-            const sw = window.innerWidth;
-            const triggerOffset = -sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_TRIGGER_P) / 100;
-
-            if (currentOffset <= triggerOffset)
+            if (released && currentOffset <= -getDragDistance(true))
             {
                 triggerSwitch(counter + 1);
             }
             else
             {
                 applyBeam(0);
+                mask.style.opacity = "0";
             }
         }
 
@@ -283,10 +384,11 @@ import { Common as C } from "@/utils/Common/Common";
 
             isAutoSliding = true;
 
-            const sw = window.innerWidth;
-            const maxDrag = sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_MIN_P) / 100;
+            // const sw = window.innerWidth;
+            // const maxDrag = sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_MIN_P) / 100;
 
-            applyBeam(-maxDrag);
+            // applyBeam(-maxDrag);
+            applyBeam(-getDragDistance(false));
         });
 
         document.addEventListener(EN.WP_CAT_JUMP_EVENT, (e: Event) =>
@@ -302,15 +404,17 @@ import { Common as C } from "@/utils/Common/Common";
             isAutoSliding = true;
             pendingJumpIndex = index;
 
-            const sw = window.innerWidth;
-            const maxDrag = sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_MIN_P) / 100;
+            // const sw = window.innerWidth;
+            // const maxDrag = sw * (C.WP_CAT_BEAM_TOP_X_P - C.WP_CAT_BEAM_TOP_X_MIN_P) / 100;
 
-            applyBeam(-maxDrag);
+            // applyBeam(-maxDrag);
+            applyBeam(-getDragDistance(false));
         });
 
         window.addEventListener("pointerdown", onPointerDown);
         window.addEventListener("pointermove", onPointerMove);
         window.addEventListener("pointerup", onPointerUp);
+        window.addEventListener("pointercancel", onPointerUp);
 
         applyBeam(0);
     })();
@@ -364,6 +468,12 @@ import { Common as C } from "@/utils/Common/Common";
         cursor: grabbing;
     }
 
+    .beam-mask-window
+    {
+        /* 2. 盒模型 - 尺寸与排列 */
+        display: none;
+    }
+
     .switcher-flash
     {
         /* 1. 布局定位 */
@@ -397,6 +507,153 @@ import { Common as C } from "@/utils/Common/Common";
     {
         /* 10. 动画过渡 */
         animation: flash-pulse 0.35s linear both;
+    }
+
+    .switcher-beam .beam-mobile
+    {
+        /* 2. 盒模型 - 尺寸与排列 */
+        display: none;
+    }
+
+    .beam-window
+    {
+        /* 2. 盒模型 - 尺寸与排列 */
+        display: contents;
+    }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .switcher-beam
+        {
+            /* 1. 布局定位 */
+            position: relative;
+            inset: auto;
+
+            /* 2. 盒模型 - 尺寸与排列 */
+            flex-shrink: 0;
+            width: 100%;
+            height: var(--beam-handle-height);
+
+            /* 9. 交互 */
+            pointer-events: auto;
+            touch-action: none;
+            cursor: ns-resize;
+        }
+
+        .switcher-beam .beam-desktop
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: none;
+        }
+
+        .switcher-beam .beam-mobile
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: block;
+
+            /* 5. 背景与阴影 */
+            --beam-glow: #7acfff;
+            --beam-glow-size: 5px;
+
+
+            /* 9. 交互 */
+            pointer-events: none;
+
+            /* 11. 生成内容与 SVG */
+            --beam-edge: #7acfff;
+            --beam-center: #c0f0ff;
+        }
+
+        .beam-mask-window
+        {
+            /* 1. 布局定位 */
+            position: absolute;
+            top: 100%;
+            left: 0;
+
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: block;
+            width: 100%;
+            height: var(--catalog-tree-height);
+
+            /* 8. 溢出滚动 */
+            overflow: hidden;
+
+            /* 9. 交互 */
+            pointer-events: none;
+        }
+
+        .beam-mask-mobile
+        {
+            /* 1. 布局定位 */
+            position: absolute;
+            top: calc(0rem - var(--beam-handle-height));
+            left: 0;
+
+            /* 2. 盒模型 - 尺寸与排列 */
+            width: 100%;
+            height: var(--beam-handle-height);
+
+            /* 8. 溢出滚动 */
+            overflow: visible;
+
+            /* 10. 动画过渡 */
+            transition: transform 0.2s ease-in-out;
+            transform: translateY(var(--beam-y, 0px));
+        }
+
+        .beam-window:has(.switcher-beam.dragging) .beam-mask-mobile
+        {
+            /* 10. 动画过渡 */
+            transition: none;
+        }
+
+        .beam-window
+        {
+            /* 1. 布局定位 */
+            position: relative;
+            z-index: 5000;
+
+            /* 2. 盒模型 - 尺寸与排列 */
+            display: block;
+            flex-shrink: 0;
+            height: var(--beam-handle-height);
+
+            /* 7. 视觉效果 */
+            clip-path: inset(
+                0
+                0
+                calc(var(--header-height) + var(--beam-handle-height) - 100dvh)
+                0
+            );
+            pointer-events: none;
+        }
+
+        .switcher-beam[data-ready] .beam-mobile
+        {
+            /* 5. 背景与阴影 */
+            --beam-glow: #a0eaff;
+            --beam-glow-size: 9px;
+
+            /* 11. 生成内容与 SVG */
+            --beam-edge: #b5eaff;
+            --beam-center: #ffffff;
+        }
+
+        .beam-mobile stop
+        {
+            /* 10. 动画过渡 */
+            transition: stop-color 0.15s ease;
+        }                                               
+
+        .beam-mobile-line
+        {
+            /* 7. 视觉效果 */
+            filter: drop-shadow(0 0 5px #7acfff);
+
+            /* 10. 动画过渡 */
+            transition: filter 0.15s ease;
+        }
     }
 
     @keyframes flash-pulse

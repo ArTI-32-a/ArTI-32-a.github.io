@@ -83,6 +83,41 @@
                         "children": null
                     },
                     {
+                        "key": "PCryptoW3",
+                        "href": "/wps/CTF/competition/pctf---2026/pcryptow3",
+                        "data": {
+                            "title": "Crypto - Week3",
+                            "pubDate": "2026-12-03T00:00:00.000Z",
+                            "tags": [
+                                "rsa",
+                                "coppersmith",
+                                "roca",
+                                "discrete-log",
+                                "bit-lifting",
+                                "continued-fractions",
+                                "crt",
+                                "ecdsa",
+                                "related-nonce",
+                                "partial-nonce-leakage",
+                                "hidden-number-problem",
+                                "lll",
+                                "paillier",
+                                "randomness-reuse",
+                                "franklin-reiter",
+                                "mt19937",
+                                "state-recovery",
+                                "md5",
+                                "length-extension-attack",
+                                "lfsr",
+                                "correlation-attack",
+                                "sagemath"
+                            ],
+                            "type": "Crypto",
+                            "status": "published"
+                        },
+                        "children": null
+                    },
+                    {
                         "key": "PMiscW1",
                         "href": "/wps/CTF/competition/pctf---2026/pmiscw1",
                         "data": {

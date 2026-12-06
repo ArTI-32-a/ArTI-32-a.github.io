@@ -19,13 +19,15 @@ tags:
 - reverse operations
 - Python
 - flag reconstruction
+imageDir: /Picture/WpCTF/Comp/P26W4/Re
+downloadDir: /Download/WpCTF/Comp/P26/Re
 ---
 ### 01 更适合中国宝宝的VM
 #### 题目
 zzy大王因为贪玩狂热运输被卷入了一套交通流水线里, 请你从复杂的结点里把他拯救出来 flag格式: flag{}
 
 
-<a href="/Download/WpCTF/Comp/P26/Re/mini_pipeline.zip" download>
+<a href="mini_pipeline.zip" download>
     文件
 </a>
 
@@ -38,34 +40,34 @@ flag{n0des_in_rev3rse}
 main
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 长度22，格式flag{...}
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里把输入的变成32位整数了，存入v25
 
 看vm
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 首先进v20 == 2
 
 把v25的第v15个数4字节循环左移表里面取出来的那么多位
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 而后
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 处理状态量v16跟v15跟v18
 
@@ -74,7 +76,7 @@ main
 也就是说，处理v25的也就只有最上面的一个if else
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 一共4种可能：0、1、2、3
 
@@ -159,14 +161,14 @@ while True:
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 那逆操作就行了
 
 比较对象
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 from arutiko.ImmiC import ror32
@@ -209,7 +211,7 @@ print(result)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W4/Re/10.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" />
 
 n0des_in_rev3rse
 

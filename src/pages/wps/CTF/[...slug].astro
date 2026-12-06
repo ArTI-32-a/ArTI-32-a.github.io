@@ -7,6 +7,7 @@ import Layout from "@/layouts/WPs/CTFSlug.astro";
 import bUp from "@/assets/pictures/background/wp/ctf_hero_bg.png";
 
 import Hero from "@/components/WPs/Shared/Article/Hero.astro";
+import DJ from "@/components/WPs/Shared/Article/DirJoiner.astro"
 
 import { buildTree } from "@/utils/WPs/Catalog";
 
@@ -57,6 +58,8 @@ const tree = await buildTree("CTF");
     
 
     <article>
-        <Content />
+        <DJ imageDir={entry.data.imageDir} downloadDir={entry.data.downloadDir}>
+            <Content />
+        </DJ>
     </article>
 </Layout>

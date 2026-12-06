@@ -182,4 +182,13 @@ const { titles, defaultIndex = 0 } = Astro.props;
         /* 7. 视觉效果 */
         backdrop-filter: blur(4px);
     }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .catalog-search-guide
+        {
+            /* 2. 盒模型 - 尺寸与排列 */
+            width: 95vw;
+        }
+    }
 </style>

@@ -1,0 +1,45 @@
+- generic [ref=f3e1]:
+  - generic: ΛrTI_
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5] [cursor=pointer]:
+      - img [aria-hidden]:
+        - generic: 探 索 本 站 · 关 于 我
+    - generic [ref=f3e7]:
+      - generic [ref=f3e8]: Notes
+      - generic [ref=f3e9]: 这里空空如也喵~
+      - generic [ref=f3e10]: 施工中...
+    - link "Write Up 目前存放了CTF && 电子取证的部分笔记喵~ 浏览文章 →" [ref=f3e11] [cursor=pointer]:
+      - /url: /wps/acat
+      - generic [ref=f3e12]: Write Up
+      - generic [ref=f3e13]: 目前存放了CTF && 电子取证的部分笔记喵~
+      - generic [ref=f3e14]: 浏览文章 →
+    - generic [ref=f3e15]:
+      - generic [ref=f3e16]: Games(?)
+      - generic [ref=f3e17]: 本来是准备放游戏研究的说~
+      - generic [ref=f3e18]: 这里空空如也喵~
+      - generic [ref=f3e19]: 施工中...
+    - generic [ref=f3e20]:
+      - generic [ref=f3e21]: World
+      - generic [ref=f3e22]: 放世界观的()
+      - generic [ref=f3e23]: 这里空空如也喵~
+      - generic [ref=f3e24]: 施工中...
+  - generic "版权与站点信息" [ref=f3e25]:
+    - generic [ref=f3e26]: 版权 & 站点信息
+    - contentinfo [ref=f3e27]:
+      - generic [ref=f3e28]:
+        - paragraph [ref=f3e29]: © 2026 ArTI-32-a
+        - paragraph [ref=f3e30]: 本站原创文章的著作权归 ArTI-32-a 所有。 转载须注明作者及出处；经作者同意可免除出处标注，但仍须署名。
+        - paragraph [ref=f3e31]:
+          - text: 第三方内容的权利归原权利人所有。 如涉及侵权，请联系
+          - link "jerry07dytg@163.com" [ref=f3e32] [cursor=pointer]:
+            - /url: mailto:你的邮箱
+          - text: ，
+          - link "jerry07hmyl@126.com" [ref=f3e33] [cursor=pointer]:
+            - /url: mailto:你的邮箱
+          - text: 核实后将及时撤下相关内容。
+      - paragraph [ref=f3e36]: 本站累计访问：本地不统计几次
+  - generic [ref=f3e39]:
+    - button "Menu" [ref=f3e40]
+    - button "Inspect" [ref=f3e46]
+    - button "Audit" [ref=f3e50]
+    - button "Settings" [ref=f3e58]

@@ -12,6 +12,8 @@ tags:
 - railway-bridge
 - road-signs
 - route-inference
+imageDir: /Picture/WpCTF/Comp/P26W2/Os
+downloadDir: /Download/WpCTF/Comp/P26/Os
 ---
 ### 01 ljnljn的日常生活（3）
 #### 题目
@@ -28,7 +30,7 @@ tags:
 问：此时离ljnljn最近的高架桥的名称为？（flag格式为PCTF{高架桥名称}，如PCTF{昆仑桥}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t3.zip" download>
+<a href="t3.zip" download>
     文件
 </a>
 
@@ -37,12 +39,12 @@ PCTF{志成桥}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Os/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里是NOBEL CENTER，能搜到俩，一个是诺宝中心，一个是诺德中心，结合边上的文字明显是诺德中心更为合理
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Os/2.jpg" alt="" style="max-width: 80%; height: auto;">
+<img src="2.jpg" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02
 #### 题目
@@ -59,7 +61,7 @@ PCTF{志成桥}
 问：ljnljn最有可能从哪个高速收费站下高速（flag格式为PCTF{收费站名称}，如PCTF{广州收费站}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t4.zip" download>
+<a href="t4.zip" download>
     文件
 </a>
 
@@ -68,7 +70,7 @@ PCTF{廊坊收费站}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Os/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 都往这开了还能去哪（）
 

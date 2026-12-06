@@ -26,13 +26,15 @@ tags:
 - powershell
 - uac-bypass
 - prefetch
+imageDir: /Picture/WpCTF/Comp/P26W2/Mi
+downloadDir: /Download/WpCTF/Comp/P26/Mi
 ---
 ### 01 lnnn的110层套路
 #### 题目
 lnnn复习期间找到了据说大家都知道的一份神秘资料，可是里面有好多压缩包，该怎么办呢
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/layer_001.zip" download>
+<a href="layer_001.zip" download>
     文件
 </a>
 
@@ -43,7 +45,7 @@ PCTF{110_layers_zipcrypto_known_plaintext}
 尝试解压就会发现，一层套一层的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 那只能脚本解了
 
@@ -76,22 +78,22 @@ output.write_bytes(curr)
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 也就是说有密码
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 旁边说notice已经知道了，就是base64解码出来的东西
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 并且，压缩方式是：
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 加密但不压缩
 
@@ -104,7 +106,7 @@ bkcrack.exe -C out.zip -c notice.txt -p known.txt
 known.txt就是已知明文
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到三个可能密码，再测试
 
@@ -113,7 +115,7 @@ bkcrack.exe -C out.zip -k 11719cec ab67c662 af9f552c  -D op.zip
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 02 zzy2357的麦块大冒险（3）
 #### 题目（动态）
@@ -140,7 +142,7 @@ PCTF{6f279f31-a082-4c34-839f-451887170376}
 用winhex打开会发现头部是504B0304也就是说是zip
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/8.png" alt="" style="max-width: 80%; height: auto;">
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />
 
 有个音频，是摩斯电码
 
@@ -151,7 +153,7 @@ PACK-5B18
 claim一下就好了
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 03 zzy2357的麦块大冒险（4）
 #### 题目（动态）
@@ -176,13 +178,13 @@ PCTF{49441109-5017-485f-a7d8-686f340a93da}
 然后边上还有个石匠，去找他看看，拿石头换，他会给一本书
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/10.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/11.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/12.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/13.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/14.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/15.png" alt="" style="max-width: 80%; height: auto;"><!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/16.png" alt="" style="max-width: 80%; height: auto;">
+<img src="10.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="11.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="12.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="13.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="14.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="15.png" alt="" style="max-width: 80%; height: auto;" /><!-- 这是一张图片，ocr 内容为： -->
+<img src="16.png" alt="" style="max-width: 80%; height: auto;" />
 
 好神秘的玛卡巴卡编码（）
 
@@ -337,15 +339,15 @@ https//ljnljnlanzoutcom/ineY24ehe9kj6cwc
 得到了一个新的存档文件
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/17.png" alt="" style="max-width: 80%; height: auto;">
+<img src="17.png" alt="" style="max-width: 80%; height: auto;" />
 
 新的旧存档里面说
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/18.png" alt="" style="max-width: 80%; height: auto;">
+<img src="18.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/19.png" alt="" style="max-width: 80%; height: auto;">
+<img src="19.png" alt="" style="max-width: 80%; height: auto;" />
 
 地图文件在\saves\treasure\data下面，有一个map_0.data，就是它
 
@@ -354,7 +356,7 @@ https//ljnljnlanzoutcom/ineY24ehe9kj6cwc
 可以转化成png
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/20.png" alt="" style="max-width: 80%; height: auto;">
+<img src="20.png" alt="" style="max-width: 80%; height: auto;" />
 
 这很明显是歪了，将每一行比上一行左移3
 
@@ -376,19 +378,19 @@ Image.fromarray(shifted).save(base / "map-0s.png")
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/21.png" alt="" style="max-width: 80%; height: auto;">
+<img src="21.png" alt="" style="max-width: 80%; height: auto;" />
 
 得到完整兑换码MAP-9C41
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/22.png" alt="" style="max-width: 80%; height: auto;">
+<img src="22.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 04 小灰灰的情感故事（2）-小灰灰的合约
 #### 题目
 小灰灰递给你了一份合约，这是什么？
 
 
-<a href="/Download/WpCTF/Comp/P26/Mi/%E5%B0%8F%E7%81%B0%E7%81%B0%E7%9A%84%E6%83%85%E6%84%9F%E6%95%85%E4%BA%8B%EF%BC%882%EF%BC%89.zip" download>
+<a href="%E5%B0%8F%E7%81%B0%E7%81%B0%E7%9A%84%E6%83%85%E6%84%9F%E6%95%85%E4%BA%8B%EF%BC%882%EF%BC%89.zip" download>
     文件
 </a>
 
@@ -397,12 +399,12 @@ Image.fromarray(shifted).save(base / "map-0s.png")
 
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/23.png" alt="" style="max-width: 80%; height: auto;">
+<img src="23.png" alt="" style="max-width: 80%; height: auto;" />
 
 告诉我们需要找key跟secret，这俩都在链上
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/24.png" alt="" style="max-width: 80%; height: auto;">
+<img src="24.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里告诉我们网络是Sepolia，链是11155111，合约是0xd705E7E570B7e2E96D0BC085004Bf48bF7DD49dD
 
@@ -431,7 +433,7 @@ for i in (0, 1):
 请求一下
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/25.png" alt="" style="max-width: 80%; height: auto;">
+<img src="25.png" alt="" style="max-width: 80%; height: auto;" />
 
 ```python
 key = 0x8d2424271f65784000023e9e281556775436321cea7300779841a29d64bad75a
@@ -443,7 +445,7 @@ print(res.to_bytes((res.bit_length() + 7) // 8, "big"))
 ```
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/26.png" alt="" style="max-width: 80%; height: auto;">
+<img src="26.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 05 狐狸留下的痕迹3
 #### 题目（动态）
@@ -464,15 +466,15 @@ flag{a1716bd2-41c2-45af-9595-463a0734de57}
 \Users\FOXDOG\AppData\Local\Microsoft\Edge\User Data\Default\History这个位置
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/27.png" alt="" style="max-width: 80%; height: auto;">
+<img src="27.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/28.png" alt="" style="max-width: 80%; height: auto;">
+<img src="28.png" alt="" style="max-width: 80%; height: auto;" />
 
 可以看到是个数据库文件
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/29.png" alt="" style="max-width: 80%; height: auto;">
+<img src="29.png" alt="" style="max-width: 80%; height: auto;" />
 
 荒野赤狐 · 免费领取输入法皮肤
 
@@ -499,19 +501,19 @@ print("时间戳转字符串：", timeStr)
 过滤器http.request.method == "GET" && tcp.dstport == 8765
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/30.png" alt="" style="max-width: 80%; height: auto;">
+<img src="30.png" alt="" style="max-width: 80%; height: auto;" />
 
 对第一条追踪HTTP流
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/31.png" alt="" style="max-width: 80%; height: auto;">
+<img src="31.png" alt="" style="max-width: 80%; height: auto;" />
 
 虽然没写免费，但是这是唯一一个按钮
 
 href写在下面
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/32.png" alt="" style="max-width: 80%; height: auto;">
+<img src="32.png" alt="" style="max-width: 80%; height: auto;" />
 
 能看出来自定义协议是
 
@@ -521,7 +523,7 @@ sgbiz
 看文件\Windows\System32\config\SOFTWARE
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/33.png" alt="" style="max-width: 80%; height: auto;">
+<img src="33.png" alt="" style="max-width: 80%; height: auto;" />
 
 biz_helper.exe
 
@@ -534,7 +536,7 @@ biz_helper.exe
 而恰好我们在搜C3的时候也见过这个地址（见C3
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/34.png" alt="" style="max-width: 80%; height: auto;">
+<img src="34.png" alt="" style="max-width: 80%; height: auto;" />
 
 80.0.3987.163
 
@@ -546,17 +548,17 @@ biz_helper.exe
 查看 trigger() 中的内置方法调用，再核对返回值与 makeMapOdd() 的关系；不要把后续 Map 方法当成异常触发点。
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/35.png" alt="" style="max-width: 80%; height: auto;">
+<img src="35.png" alt="" style="max-width: 80%; height: auto;" />
 
 try catch在这里
 
 返回hole
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/36.png" alt="" style="max-width: 80%; height: auto;">
+<img src="36.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/37.png" alt="" style="max-width: 80%; height: auto;">
+<img src="37.png" alt="" style="max-width: 80%; height: auto;" />
 
 在此处触发
 
@@ -564,7 +566,7 @@ JSON.stringify
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/38.png" alt="" style="max-width: 80%; height: auto;">
+<img src="38.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 06 狐狸留下的痕迹4
 #### 题目 
@@ -587,44 +589,44 @@ flag{89c10001-c388-4fb0-9178-eac8fedad00e}
 1、2、3、4都是这个文件
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/39.png" alt="" style="max-width: 80%; height: auto;">
+<img src="39.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/40.png" alt="" style="max-width: 80%; height: auto;">
+<img src="40.png" alt="" style="max-width: 80%; height: auto;" />
 
 7zw.exe
 
 ##### D2 同一条命令用 -OutFile 把它存进了用户临时目录。落地后的本地文件名是什么？
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/41.png" alt="" style="max-width: 80%; height: auto;">
+<img src="41.png" alt="" style="max-width: 80%; height: auto;" />
 
 7z.exe
 
 ##### D3 命令里还把一条注册表路径赋给了 $k。完整路径是什么？（保留 HKCU: 前缀）
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/42.png" alt="" style="max-width: 80%; height: auto;">
+<img src="42.png" alt="" style="max-width: 80%; height: auto;" />
 
 HKCU:\Software\Classes\ms-settings\shell\open\command
 
 ##### D4 D3 注册表项被改写后，命令用 Start-Process 调用了哪个 Windows 自带程序，以触发这条提权链？提交文件名。本题识别命令中的调用目标，不单凭该命令断言提权成功。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/43.png" alt="" style="max-width: 80%; height: auto;">
+<img src="43.png" alt="" style="max-width: 80%; height: auto;" />
 
 computerdefaults.exe
 
 ##### D5 从镜像提取 D2 落地程序，同时从抓包还原对应 HTTP 响应正文。确认两者字节一致后，提交这个文件的 SHA-256。对文件原始字节计算，不包含 HTTP 头。
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/44.png" alt="" style="max-width: 80%; height: auto;">
+<img src="44.png" alt="" style="max-width: 80%; height: auto;" />
 
 就这俩
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/45.png" alt="" style="max-width: 80%; height: auto;">
+<img src="45.png" alt="" style="max-width: 80%; height: auto;" />
 
 http里是这俩
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/46.png" alt="" style="max-width: 80%; height: auto;">
+<img src="46.png" alt="" style="max-width: 80%; height: auto;" />
 
 b62ef183a03a94050cb0be5e9cc42b2d1438a4db3ac9c9a4d51ed4f25bd6726e
 
@@ -637,13 +639,13 @@ b62ef183a03a94050cb0be5e9cc42b2d1438a4db3ac9c9a4d51ed4f25bd6726e
 位于\Windows\Prefetch
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/47.png" alt="" style="max-width: 80%; height: auto;">
+<img src="47.png" alt="" style="max-width: 80%; height: auto;" />
 
 7Z.EXE-F9963B56.pf
 
 ##### 答案
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W2/Mi/48.png" alt="" style="max-width: 80%; height: auto;">
+<img src="48.png" alt="" style="max-width: 80%; height: auto;" />
 
 ### 07 猜flag
 #### 题目

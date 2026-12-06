@@ -14,6 +14,8 @@ tags:
 - aircraft-registration
 - flight-tracking
 - sun-position
+imageDir: /Picture/WpCTF/Comp/P26W3/Os
+downloadDir: /Download/WpCTF/Comp/P26/Os
 ---
 ### 01 ljnljn的日常生活（5）
 #### 题目
@@ -30,7 +32,7 @@ tags:
 问：请问该站名字叫什么（flag格式为PCTF{名称}，如PCTF{火车站站}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t5.zip" download>
+<a href="t5.zip" download>
     文件
 </a>
 
@@ -41,20 +43,20 @@ PCTF{嘉庚体育馆站}
 这是刚打完美亚杯吗（）又是厦门又是16号返回（）
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/1.png" alt="" style="max-width: 80%; height: auto;">
+<img src="1.png" alt="" style="max-width: 80%; height: auto;" />
 
 这里写着BRT，并且前往厦门北站
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/2.png" alt="" style="max-width: 80%; height: auto;">
+<img src="2.png" alt="" style="max-width: 80%; height: auto;" />
 
 并且有快1跟快6
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/3.png" alt="" style="max-width: 80%; height: auto;">
+<img src="3.png" alt="" style="max-width: 80%; height: auto;" />
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/4.png" alt="" style="max-width: 80%; height: auto;">
+<img src="4.png" alt="" style="max-width: 80%; height: auto;" />
 
 找两条线汇合的地方
 
@@ -63,7 +65,7 @@ PCTF{嘉庚体育馆站}
 正好符合嘉庚体育馆站
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/5.png" alt="" style="max-width: 80%; height: auto;">
+<img src="5.png" alt="" style="max-width: 80%; height: auto;" />
 
 
 
@@ -82,7 +84,7 @@ PCTF{嘉庚体育馆站}
 问：请问ljnljn现在大致处于哪个行政市（flag格式为PCTF{xx省xx市}，如PCTF{江苏省南京市}）
 
 
-<a href="/Download/WpCTF/Comp/P26/Os/t6.zip" download>
+<a href="t6.zip" download>
     文件
 </a>
 
@@ -91,14 +93,14 @@ PCTF{江西省上饶市}
 
 #### 过程
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/6.png" alt="" style="max-width: 80%; height: auto;">
+<img src="6.png" alt="" style="max-width: 80%; height: auto;" />
 
 注意到B-5792
 
 结合上文，11月16日返程的
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/7.png" alt="" style="max-width: 80%; height: auto;">
+<img src="7.png" alt="" style="max-width: 80%; height: auto;" />
 
 有两班
 
@@ -109,10 +111,10 @@ PCTF{江西省上饶市}
 题目说平稳滑行，那应该没有过大的起伏
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/8.png" alt="" style="max-width: 80%; height: auto;">这一段最可能
+<img src="8.png" alt="" style="max-width: 80%; height: auto;" />这一段最可能
 
 <!-- 这是一张图片，ocr 内容为： -->
-<img src="/Picture/WpCTF/Comp/P26W3/Os/9.png" alt="" style="max-width: 80%; height: auto;">
+<img src="9.png" alt="" style="max-width: 80%; height: auto;" />
 
 三个市：上饶 南平 鹰潭
 
