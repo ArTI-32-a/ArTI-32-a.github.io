@@ -38,7 +38,11 @@ import IM from "@/components/Shared/InfoBoard/Menu.astro";
             return; 
         }
 
-        let isOpen: boolean = true;
+        const isMobile = window.matchMedia(
+            "(max-width: 48rem), (max-height: 32rem) and (pointer: coarse)"
+        ).matches;
+
+        let isOpen: boolean = !isMobile;
         let isAnimating: boolean = false;
 
         container.classList.toggle("open", isOpen);
@@ -276,5 +280,27 @@ import IM from "@/components/Shared/InfoBoard/Menu.astro";
     {
         /* 10. 动画过渡 */
         transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .menu-container :global(.info-entry)
+        {
+            opacity: 1;
+            visibility: visible;
+
+            transition: opacity 0.3s ease,
+                        visibility 0s,
+                        filter 0.2s ease;
+        }
+
+        .menu-container:not(.open) :global(.info-entry)
+        {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+
+            transition-delay: 0s, 0.3s, 0s;
+        }
     }
 </style>

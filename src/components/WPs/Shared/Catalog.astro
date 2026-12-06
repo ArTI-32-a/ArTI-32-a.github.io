@@ -149,4 +149,32 @@ let idNum: number = 4900;
         font-weight: 600;
         color: rgba(172, 185, 244, 0.7);
     }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .wp-catalog
+        {
+            /* 6. 文字 */
+            --wp-entry-font-size: 0.875rem;
+        }
+
+        .level-0
+        {
+            /* 6. 文字 */
+            font-size: 1.1rem;
+        }
+
+        .level-1
+        {
+            /* 6. 文字 */
+            font-size: 1rem;
+        }
+
+        .level-2,
+        .level-else
+        {
+            /* 6. 文字 */
+            font-size: 0.9rem;
+        }
+    }
 </style>
