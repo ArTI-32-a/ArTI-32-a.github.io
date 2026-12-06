@@ -5,11 +5,17 @@ interface HeroController
     toggleAuto: () => boolean;
 }
 
+// interface TOCController
+// {
+//     onScroll: (y: number) => void;
+//     toggle: () => void;
+//     onReady: (cb: () => void) => void;
+// }
 interface TOCController
 {
     onScroll: (y: number) => void;
     toggle: () => void;
-    onReady: (cb: () => void) => void;
+    closeDrawer: () => void;
 }
 
 import { Common as C } from "@/utils/Common/Common";
@@ -74,45 +80,138 @@ function initHero(
 
 function initTOC(mainArea: HTMLElement, threshold: number): TOCController
 {
-    let hasAutoShown: boolean = false;
-    let visible: boolean = false;
-    const readyCallbacks: (() => void)[] = [];
+    const mobile = window.matchMedia(
+        "(max-width: 48rem), (max-height: 32rem) and (pointer: coarse)"
+    );
 
-    function update(): void
+    const panel = document.getElementById("toc-area");
+    const backdrop = document.getElementById("toc-backdrop");
+    const closeButton = document.getElementById("toc-close");
+
+    let hasAutoShown = false;
+    let visible = false;
+
+    function setVisible(open: boolean): void
     {
-        mainArea.classList.toggle("toc-visible", visible);
-        // tocToggle.classList.toggle("active", visible);
+        visible = open;
+        mainArea.classList.toggle("toc-visible", open);
+
+        // 收起后，键盘焦点也不能进入屏幕外的目录。
+        if (panel)
+        {
+            panel.inert = !open;
+        }
     }
 
-    return {
-        onScroll: (y: number): void =>
+    function updateButton(): void
+    {
+        document.dispatchEvent(new WpBtnStateEvent(
         {
-            if (!hasAutoShown && y > threshold)
-            {
-                hasAutoShown = true;
-                visible = true;
-                update();
+            event: "toc-toggle",
+            state: { disabled: !mobile.matches && !hasAutoShown },
+        }));
+    }
 
-                readyCallbacks.forEach(cb => cb());   // 通知
-                // document.dispatchEvent(new WpBtnStateEvent(
-                // {
-                //     event: "toc-toggle",
-                //     state: { disabled: false },
-                // }));
-            }
-        },
-        toggle: (): void =>
+    function onScroll(y: number): void
+    {
+        if (mobile.matches || hasAutoShown || y <= threshold)
         {
-            if (!hasAutoShown) return;
-            visible = !visible;
-            update();
-        },
-        onReady: (cb: () => void): void =>
-        {
-            readyCallbacks.push(cb);
+            return;
         }
+
+        hasAutoShown = true;
+        setVisible(true);
+        updateButton();
+    }
+
+    function closeDrawer(): void
+    {
+        if (mobile.matches && visible)
+        {
+            setVisible(false);
+        }
+    }
+
+    function syncLayout(): void
+    {
+        // 切回桌面时，按当前阅读位置判断是否展开。
+        const y = window.scrollY / window.innerHeight * 100;
+        hasAutoShown = !mobile.matches && y > threshold;
+
+        setVisible(hasAutoShown);
+        updateButton();
+    }
+
+    backdrop?.addEventListener("click", closeDrawer);
+    closeButton?.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", (event) =>
+    {
+        if (event.key === "Escape")
+        {
+            closeDrawer();
+        }
+    });
+
+    mobile.addEventListener("change", syncLayout);
+    syncLayout();
+
+    return {
+        onScroll,
+        closeDrawer,
+
+        toggle(): void
+        {
+            if (!mobile.matches && !hasAutoShown)
+            {
+                return;
+            }
+
+            setVisible(!visible);
+        },
     };
 }
+// function initTOC(mainArea: HTMLElement, threshold: number): TOCController
+// {
+//     let hasAutoShown: boolean = false;
+//     let visible: boolean = false;
+//     const readyCallbacks: (() => void)[] = [];
+
+//     function update(): void
+//     {
+//         mainArea.classList.toggle("toc-visible", visible);
+//         // tocToggle.classList.toggle("active", visible);
+//     }
+
+//     return {
+//         onScroll: (y: number): void =>
+//         {
+//             if (!hasAutoShown && y > threshold)
+//             {
+//                 hasAutoShown = true;
+//                 visible = true;
+//                 update();
+
+//                 readyCallbacks.forEach(cb => cb());   // 通知
+//                 // document.dispatchEvent(new WpBtnStateEvent(
+//                 // {
+//                 //     event: "toc-toggle",
+//                 //     state: { disabled: false },
+//                 // }));
+//             }
+//         },
+//         toggle: (): void =>
+//         {
+//             if (!hasAutoShown) return;
+//             visible = !visible;
+//             update();
+//         },
+//         onReady: (cb: () => void): void =>
+//         {
+//             readyCallbacks.push(cb);
+//         }
+//     };
+// }
 
 
 function easeAccelerateCruiseDecelerate(progress: number): number
@@ -346,15 +445,6 @@ function articleController(
     const hero = initHero(shrinkTargets, C.WP_ARTICLE_HERO_SHRINK_THRESHOLD_V, C.WP_ARTICLE_HERO_EXPAND_THRESHOLD_V);
     const toc = initTOC(mainArea, C.WP_ARTICLE_HERO_SHRINK_THRESHOLD_V);
 
-    toc.onReady(() =>
-    {
-        document.dispatchEvent(new WpBtnStateEvent(
-        {
-            event: "toc-toggle",
-            state: { disabled: false },
-        }));
-    });
-
     window.addEventListener("scroll", () =>
     {
         const y: number = window.scrollY / window.innerHeight * 100;
@@ -460,7 +550,15 @@ function articleController(
         }
 
         // 7. 阻止浏览器原生跳转，改用我们自己的滚动函数。
+        // event.preventDefault();
+        // scrollToAnchor(id);
         event.preventDefault();
+
+        if (link.closest("#toc-area"))
+        {
+            toc.closeDrawer();
+        }
+
         scrollToAnchor(id);
     });
 }
