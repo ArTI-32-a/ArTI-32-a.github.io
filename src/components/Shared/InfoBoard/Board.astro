@@ -70,11 +70,23 @@ const { blocks } = getBoardContent(index);
 
 <script>
     import { EventName as EN } from "@/utils/Common/Event";
+
+    import { bindSwipeClose } from "@/utils/Shared/SwipeClose";
     
 
     if (!window.__infBoardDelegation)
     {
         window.__infBoardDelegation = true;
+
+        const boards = document.querySelectorAll<HTMLElement>(".information-board");
+
+        for (const board of boards)
+        {
+            const closeButton = board.querySelector<HTMLButtonElement>(".information-board-x");
+            if (!closeButton) continue;
+
+            bindSwipeClose(board, "left", () => closeButton.click());
+        }
 
         document.addEventListener("click", (e: MouseEvent) =>
         {

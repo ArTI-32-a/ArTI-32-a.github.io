@@ -21,6 +21,8 @@ interface TOCController
 import { Common as C } from "@/utils/Common/Common";
 import { WpBtnStateEvent } from "@/utils/Common/Event";
 
+import { bindSwipeClose } from "@/utils/Shared/SwipeClose";
+
 
 
 
@@ -145,6 +147,11 @@ function initTOC(mainArea: HTMLElement, threshold: number): TOCController
     backdrop?.addEventListener("click", closeDrawer);
     closeButton?.addEventListener("click", closeDrawer);
 
+    if (panel)
+    {
+        bindSwipeClose(panel, "right", closeDrawer);
+    }
+
     document.addEventListener("keydown", (event) =>
     {
         if (event.key === "Escape")
@@ -171,47 +178,6 @@ function initTOC(mainArea: HTMLElement, threshold: number): TOCController
         },
     };
 }
-// function initTOC(mainArea: HTMLElement, threshold: number): TOCController
-// {
-//     let hasAutoShown: boolean = false;
-//     let visible: boolean = false;
-//     const readyCallbacks: (() => void)[] = [];
-
-//     function update(): void
-//     {
-//         mainArea.classList.toggle("toc-visible", visible);
-//         // tocToggle.classList.toggle("active", visible);
-//     }
-
-//     return {
-//         onScroll: (y: number): void =>
-//         {
-//             if (!hasAutoShown && y > threshold)
-//             {
-//                 hasAutoShown = true;
-//                 visible = true;
-//                 update();
-
-//                 readyCallbacks.forEach(cb => cb());   // 通知
-//                 // document.dispatchEvent(new WpBtnStateEvent(
-//                 // {
-//                 //     event: "toc-toggle",
-//                 //     state: { disabled: false },
-//                 // }));
-//             }
-//         },
-//         toggle: (): void =>
-//         {
-//             if (!hasAutoShown) return;
-//             visible = !visible;
-//             update();
-//         },
-//         onReady: (cb: () => void): void =>
-//         {
-//             readyCallbacks.push(cb);
-//         }
-//     };
-// }
 
 
 function easeAccelerateCruiseDecelerate(progress: number): number
