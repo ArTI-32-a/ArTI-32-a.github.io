@@ -5,16 +5,6 @@ let hasPressed: boolean = false;
 
 async function indexListener(): Promise<void>
 {
-    // // 在 indexListener 的开头添加
-    // window.addEventListener("pageshow", (event: PageTransitionEvent) =>
-    // {
-    //     if (event.persisted)
-    //     {
-    //         // 从 BFCache 恢复 → 强制刷新，重设所有状态
-    //         window.location.reload();
-    //     }
-    // });
-
     if (isInitialized)
     {
         return;

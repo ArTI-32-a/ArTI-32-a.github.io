@@ -1,0 +1,155 @@
+---
+interface Props
+{
+    id: string;
+    position: "tl" | "tr" | "bl" | "br";
+    title: string;
+    href?: string;
+    action?: string;
+}
+
+const { id, position, title, href, action = "进入 →" } = Astro.props;
+
+const Tag = href ? "a" : "div";
+---
+
+
+
+<Tag id={id} class={`grid-item item-${position}`} href={href}>
+    <span class="item-title">{title}</span>
+
+    <span class="item-sub">
+        <slot />
+    </span>
+
+    {href 
+        ? <span class="item-action">{action}</span> 
+        : <span class="item-status">施工中...</span>
+    }
+</Tag>
+
+
+
+<style>
+    /* ---------- 2. 单个卡片区域 ---------- */
+    .grid-item
+    {
+        /* 2. 盒模型 - 尺寸与排列 */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+
+        /* 3. 盒模型 - 间距 */
+        padding: 2rem;
+
+        /* 5. 背景与阴影 */
+        background: radial-gradient(circle at 50% 50%, #2a2744 0%, var(--site-bg) 100%);
+
+        /* 6. 文字 */
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        text-align: center;
+
+        /* 10. 动画过渡 */
+        transition: background 0.4s ease, transform 0.3s ease;
+    }
+
+    a.grid-item
+    {
+        /* 9. 交互 */
+        cursor: pointer;
+    }
+
+    /* ---------- 3. 卡片悬停效果 ---------- */
+
+    a.grid-item:hover
+    {
+        /* 5. 背景与阴影 */
+        background: radial-gradient(circle at 50% 50%, #3b375a 0%, var(--site-bg) 100%);
+
+        /* 10. 动画过渡 */
+        transform: scale(1.02);
+    }
+
+    /* 左上角块：右下角变圆（让出中心） */
+
+    .item-tl
+    {
+        /* 4. 边框圆角 */
+        border-radius: 0 0 20vmin 0;
+    }
+
+    /* 右上角块：左下角变圆 */
+
+    .item-tr
+    {
+        /* 4. 边框圆角 */
+        border-radius: 0 0 0 20vmin;
+    }
+
+    /* 左下角块：右上角变圆 */
+
+    .item-bl
+    {
+        /* 4. 边框圆角 */
+        border-radius: 0 20vmin 0 0;
+    }
+
+    /* 右下角块：左上角变圆 */
+
+    .item-br
+    {
+        /* 4. 边框圆角 */
+        border-radius: 20vmin 0 0 0;
+    }
+
+    /* ---------- 4. 卡片标题（主文字） ---------- */
+
+    .item-title
+    {
+        /* 6. 文字 */
+        font-size: 2rem;
+        font-weight: 300;
+        letter-spacing: 0.15em;
+        font-family: "Courier New", "Fira Code", monospace;
+    }
+
+    /* ---------- 5. 卡片副标题（诠释文字） ---------- */
+
+    .item-sub
+    {
+        /* 3. 盒模型 - 间距 */
+        margin-top: 0.5rem;
+
+        /* 6. 文字 */
+        font-size: 0.9rem;
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        font-family: "Segoe UI", "PingFang SC", sans-serif;
+
+        /* 7. 视觉效果 */
+        opacity: 0.6;
+    }
+
+    .item-action
+    {
+        /* 3. 盒模型 - 间距 */
+        margin-top: 1rem;
+
+        /* 6. 文字 */
+        font-size: 1rem;
+        color: #c9bdff;
+    }
+
+    .item-status
+    {
+        /* 3. 盒模型 - 间距 */
+        margin-top: 1rem;
+
+        /* 6. 文字 */
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.5);
+    }
+</style>

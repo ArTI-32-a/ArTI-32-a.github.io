@@ -305,4 +305,19 @@ const vbH: number = r * 0.6;
         /* 10. 动画过渡 */
         transform: rotate(90deg);
     }
+
+    @media (max-width: 48rem), (max-height: 32rem) and (pointer: coarse)
+    {
+        .contact-button
+        {
+            /* 6. 文字 */
+            --btn-font-size: calc(var(--ring-radius) * 0.09 * 1vmin);
+        }
+
+        .contact-button-label
+        {
+            /* 6. 文字 */
+            white-space: nowrap;
+        }
+    }
 </style>
